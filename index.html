@@ -1,0 +1,1743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Healthcare domain academy</title>
+<meta name="description" content="Free reading courses on the US healthcare payment system: payers, claims, codes, coverage, pricing, prior authorization, payment integrity and the provider revenue cycle, with diagrams, graded checks and course exams.">
+<meta property="og:title" content="Healthcare domain academy">
+<meta property="og:description" content="Learn how US health care gets covered, coded, priced and paid, from both sides of the claim.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#e7ecef);--mute:light-dark(#555c60,#9fb0b9);--red:light-dark(#e3120b,#ff5d52);--redbg:light-dark(#fde8e7,#3a1716);--slate:light-dark(#2e6f8e,#86bcd6);--panel:light-dark(#e3ecf0,#1a2830);--rule:light-dark(#cfd8dc,#2c3d46);--ok:light-dark(#1d6b3a,#7fd39c);--okbg:light-dark(#e3f3e8,#173323)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.1;font-weight:700;margin:0}
+a{color:var(--slate)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0!important;padding:3px 0!important;padding-inline-start:8em!important;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600;color:var(--mute)}.stack td:empty{display:none}}
+
+.top{border-bottom:3px solid var(--ink);padding:0 max(4vw,16px)}
+.top .in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:flex-end;justify-content:space-between;padding:0 0 16px}
+.tab{display:inline-block;background:var(--red);color:#fff;font-weight:700;font-size:14px;padding:8px 14px 6px;margin-bottom:14px;text-decoration:none}
+.top h1{font-size:clamp(28px,4.2vw,44px)}
+.top p{margin:6px 0 0;color:var(--mute);max-width:60ch}
+.top .sync{font-size:13px;color:var(--mute);margin-top:6px}
+.lens{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px}
+.lens span{color:var(--mute);margin-right:4px}
+.lens button{border:1px solid var(--rule);background:var(--bg);padding:9px 14px;min-height:44px;border-radius:22px;font-size:14px}
+.lens button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px);display:grid;grid-template-columns:260px minmax(0,1fr);gap:44px}
+nav.side{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;padding:24px 0}
+nav.side ol{list-style:none;margin:0;padding:0}
+nav.side a{display:flex;justify-content:space-between;gap:8px;padding:9px 10px;text-decoration:none;color:var(--ink);font-size:15px;border-radius:4px;line-height:1.3}
+nav.side li.cr a{font-weight:600;margin-top:6px}
+nav.side li.sub a{padding-left:22px;font-size:14.5px}
+nav.side a:hover{background:var(--panel)}
+nav.side a[aria-current=page]{background:var(--ink);color:var(--bg)}
+nav.side small{font-size:13px;color:var(--mute);white-space:nowrap;font-weight:500}
+nav.side a[aria-current=page] small{color:inherit}
+nav.side small.done{color:var(--ok);font-weight:600}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr);gap:0}nav.side{position:static;max-height:none;padding:12px 0;border-bottom:1px solid var(--rule)}nav.side ol{display:flex;gap:4px;overflow-x:auto;padding-bottom:4px}nav.side li{flex:none}nav.side a{white-space:nowrap;border:1px solid var(--rule)}nav.side li.cr a{margin-top:0}nav.side li.sub a{padding-left:10px}}
+.okt{color:var(--ok);font-weight:600}.mute{color:var(--mute)}
+.pb{height:10px;background:var(--panel);border-radius:5px;overflow:hidden}.pb b{display:block;height:100%;background:var(--slate)}
+.cta{display:inline-block;background:var(--red);color:#fff!important;text-decoration:none;font-weight:600;padding:12px 18px;border-radius:4px;min-height:44px;border:0;font-size:16px}
+.cta:disabled{opacity:.45;cursor:default}
+
+#home,#course,#exam{padding:28px 0 64px}
+#home[hidden],#course[hidden],#exam[hidden]{display:none}
+.hero{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:20px 36px;align-items:end;border-bottom:1px solid var(--rule);padding-bottom:28px}
+.hero .big{font-family:"Source Serif 4",Georgia,serif;font-weight:700;font-size:clamp(72px,11vw,120px);line-height:.9;color:var(--red)}
+.hero h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:8px}
+.hero p{margin:0 0 12px;color:var(--mute)}
+.hero .go{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:16px}
+@media(max-width:600px){.hero{grid-template-columns:minmax(0,1fr)}}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px;margin:28px 0}
+.card{display:flex;flex-direction:column;gap:10px;text-decoration:none;color:var(--ink);border-top:4px solid var(--ink);background:var(--panel);padding:18px 20px 16px;border-radius:0 0 4px 4px}
+.card:hover{border-top-color:var(--red)}
+.card h3{font-size:23px}
+.card p{margin:0;font-size:15px;color:var(--mute);flex:1}
+.card .meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;font-size:13.5px;color:var(--mute)}
+.further{max-width:900px}
+.further h3{font-size:24px;margin:8px 0 10px}
+.further li{margin:6px 0}
+.crumb{font-size:14px;color:var(--mute);margin:0 0 10px}
+#course h2,#exam h2{font-size:clamp(30px,4vw,44px)}
+#course .dek,#exam .dek{font-size:19px;color:var(--mute);margin:12px 0 18px;max-width:62ch;line-height:1.45}
+.cprog{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;max-width:820px;font-size:15px}
+@media(max-width:600px){.cprog{grid-template-columns:minmax(0,1fr)}}
+.syl{list-style:none;padding:0;margin:28px 0;max-width:860px;border-top:2px solid var(--ink)}
+.syl li{border-bottom:1px solid var(--rule)}
+.syl a{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 4px;text-decoration:none;color:var(--ink);min-height:44px}
+.syl a:hover{background:var(--panel)}
+.syl .dot{width:18px;height:18px;border-radius:50%;border:2px solid var(--rule)}
+.syl li.started .dot{border-color:var(--slate);background:linear-gradient(90deg,var(--slate) 50%,transparent 50%)}
+.syl li.done .dot{border-color:var(--ok);background:var(--ok)}
+.syl .lt2 b{display:block;font-weight:600}.syl .lt2 small{color:var(--mute);font-size:13.5px}
+.syl .st{font-size:13.5px;color:var(--mute);text-align:right}
+.syl li.done .st{color:var(--ok);font-weight:600}
+.syl li.exrow{border-top:2px solid var(--ink)}
+@media(max-width:600px){.syl a{grid-template-columns:22px minmax(0,1fr)}.syl .st{grid-column:2;text-align:left}}
+.result{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;background:var(--redbg);padding:16px 20px;max-width:820px;margin:0 0 20px}
+.result.pass{background:var(--okbg)}
+.result b{font-family:"Source Serif 4",Georgia,serif;font-size:44px;line-height:1}
+.q button.o.sel{border-color:var(--ink);background:var(--panel);font-weight:600}
+.exq{border-top:0;margin-top:0;padding-top:0}
+.lnav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:40px;border-top:1px solid var(--rule);padding-top:16px}
+.lnav a:not(.cta){font-weight:600;text-decoration:none;padding:10px 0}
+
+article{padding:28px 0 64px}
+article[hidden]{display:none}
+article>header{margin-bottom:24px}
+article>header .kick{font-size:14px;color:var(--red);font-weight:600;margin-bottom:6px}
+article>header h2{font-size:clamp(30px,4vw,44px)}
+article>header .dek{font-size:19px;color:var(--mute);margin:12px 0 0;max-width:62ch;line-height:1.45}
+article h3{font-size:24px;margin:40px 0 10px}
+article p,article li{max-width:68ch}
+article ul,article ol{padding-left:22px}
+article li{margin:6px 0}
+figure{margin:24px 0;max-width:940px}
+figure svg{display:block;width:100%;height:auto}
+figcaption{font-size:14px;color:var(--mute);margin-top:8px;max-width:68ch}
+.dg text{fill:currentColor;font-family:Inter,system-ui,sans-serif}
+.dg .tt{font-size:14px;font-weight:600}.dg .ts{font-size:12.5px;fill:var(--mute)}
+.dg rect.n{fill:var(--bg);stroke:currentColor;stroke-width:1.4}
+.dg rect.s{fill:var(--panel);stroke:var(--slate);stroke-width:1.6}
+.dg rect.a{fill:var(--redbg);stroke:var(--red);stroke-width:2}
+.dg rect.w{fill:var(--bg);stroke:currentColor;stroke-width:1.4;stroke-dasharray:5 4}
+.dg rect.ln{fill:var(--panel);opacity:.55}.dg rect.ln2{fill:none}
+.dg .lt{font-size:12.5px;font-weight:700;fill:var(--slate)}
+.dg line{stroke:currentColor;stroke-width:1.4}
+.dg .lb{fill:var(--bg)}.dg .lx{font-size:12px;fill:var(--slate);font-weight:500}
+.key{font-size:14px;color:var(--mute);display:flex;gap:16px;flex-wrap:wrap;margin-top:6px}
+.key i{display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:6px;border:2px solid var(--red);background:var(--redbg)}
+.box{background:var(--panel);padding:18px 22px;margin:28px 0;max-width:820px;border-radius:4px}
+.box h4{margin:0 0 8px;font-size:16px}
+.box p,.box li{max-width:none}
+.box ul{margin:0}
+.proj{background:var(--redbg)}
+.proj h4{color:var(--red)}
+.proj[hidden]{display:none}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:20px 0;max-width:940px}
+.cols>div{border-top:3px solid var(--ink);padding-top:12px}
+.cols h4{font-family:"Source Serif 4",Georgia,serif;font-size:22px;margin:0 0 6px;line-height:1.15}
+.cols p{margin:0 0 8px;font-size:15.5px}
+table{border-collapse:collapse;width:100%;font-size:15px;max-width:940px}
+th,td{text-align:left;vertical-align:top;padding:9px 12px 9px 0;border-bottom:1px solid var(--rule)}
+th{font-size:14px;color:var(--mute);font-weight:600;border-bottom:2px solid var(--ink)}
+.tw{margin:20px 0;max-width:940px}
+.formula{font-family:"Source Serif 4",Georgia,serif;font-size:20px;background:var(--panel);padding:16px 20px;max-width:820px;line-height:1.5}
+.sample{font-size:13px;color:var(--mute);margin:4px 0 0}
+.src{font-size:14px;color:var(--mute);border-top:1px solid var(--rule);margin-top:40px;padding-top:12px;max-width:820px}
+.src ul{padding-left:18px;margin:6px 0 0}.src li{margin:3px 0}
+.bars{max-width:760px;margin:16px 0}
+.bar{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:12px;align-items:center;margin:10px 0;font-size:15px}
+.bar .t{height:30px;background:var(--panel);position:relative}
+.bar .t b{display:block;height:100%;background:var(--slate)}
+.bar .t span{position:absolute;left:8px;top:4px;font-size:14px;font-weight:600;color:var(--bg)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:14px 0;font-size:14px}
+.chips b{background:var(--panel);padding:6px 10px;border-radius:3px;font-weight:600}
+.chips i{font-style:normal;color:var(--mute)}
+
+.claim{border:2px solid var(--ink);max-width:760px;font-size:14.5px;margin:20px 0 0}
+.claim .h{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-bottom:2px solid var(--ink)}
+.claim .h div{padding:8px 12px;border-right:1px solid var(--rule)}
+.claim .h small,.claim th{display:block;font-size:12.5px;color:var(--mute);font-weight:600}
+.claim table{font-size:14.5px}.claim th,.claim td{padding:7px 10px;border-bottom:1px solid var(--rule)}
+.claim th{display:table-cell;border-bottom:1px solid var(--ink)}
+
+.quiz{border-top:3px solid var(--ink);margin-top:44px;padding-top:14px;max-width:820px}
+.quiz h3{margin:0 0 4px;font-size:24px}
+.quiz .sc{color:var(--mute);font-size:15px;margin:0 0 8px}
+.q{margin:22px 0}
+.q p.qt{font-weight:600;margin:0 0 10px}
+.q button.o{display:block;width:100%;text-align:left;background:var(--bg);border:1px solid var(--rule);border-radius:4px;padding:11px 14px;margin:6px 0;min-height:44px;font-size:16px;line-height:1.4}
+.q button.o:hover:not(:disabled){border-color:var(--ink)}
+.q button.o:disabled{cursor:default}
+.q button.o.right{background:var(--okbg);border-color:var(--ok)}
+.q button.o.wrong{background:var(--redbg);border-color:var(--red)}
+.q .ex{margin:8px 0 0;padding:10px 14px;background:var(--panel);font-size:15.5px}
+.q .ex b{display:block}
+.pn{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:40px;border-top:1px solid var(--rule);padding-top:16px}
+.pn a{display:inline-block;padding:10px 0;font-weight:600;text-decoration:none;min-height:44px}
+.again{background:none;border:1px solid var(--rule);border-radius:22px;padding:9px 16px;min-height:44px;font-size:14px}
+
+.box.ex{background:var(--bg);border:2px solid var(--slate)}
+.box.ex h4{color:var(--slate)}
+.box.warn{background:var(--redbg)}
+.box.warn h4{color:var(--red)}
+.box .tw{margin:10px 0}
+dl.terms{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:6px 18px;max-width:820px;margin:28px 0;padding-top:14px;border-top:1px solid var(--rule);font-size:15px}
+dl.terms dt{font-weight:600}dl.terms dd{margin:0;color:var(--mute)}
+@media(max-width:600px){dl.terms{grid-template-columns:minmax(0,1fr)}dl.terms dd{margin-bottom:8px}}
+.auth{display:flex;flex-direction:column;align-items:flex-end;gap:8px;font-size:14px;max-width:360px}
+.auth[hidden]{display:none}
+.auth .who{color:var(--mute)}.auth .who b{color:var(--ink);font-weight:600;overflow-wrap:anywhere}
+.ghost{border:1px solid var(--rule);background:var(--bg);padding:9px 14px;min-height:44px;border-radius:22px;font-size:14px}
+.ghost:hover{border-color:var(--ink)}
+#au-form{display:grid;gap:8px;background:var(--panel);padding:14px;border-radius:4px;width:min(360px,100%)}
+#au-form[hidden]{display:none}
+#au-form label{font-weight:600}
+#au-form input{font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--rule);border-radius:4px;background:var(--bg);color:var(--ink);min-height:44px}
+#au-form input:focus-visible{outline:3px solid var(--slate);outline-offset:1px}
+#au-form p{margin:0;font-size:14px}
+#au-form .fine{color:var(--mute);font-size:13px}
+@media(max-width:700px){.auth{align-items:flex-start}}
+.foot{border-top:3px solid var(--ink);padding:20px max(4vw,16px) 40px;color:var(--mute);font-size:14px}
+.foot .in{max-width:1240px;margin:0 auto}
+.foot p{max-width:80ch;margin:6px 0}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+ <div><a class="tab" href="#home">Domain academy</a>
+  <h1>Healthcare domain academy</h1>
+  <p>How US health care gets covered, coded, priced and paid, from both sides of the claim.</p>
+  <div class="sync" id="sync">Progress saved in this browser</div></div>
+ <div class="auth" id="auth" hidden></div>
+</div></header>
+<div class="wrap">
+<nav class="side" aria-label="Courses and lessons"><ol id="nav"></ol></nav>
+<main id="main">
+<section id="home" hidden>
+ <div class="hero">
+  <div class="big" id="hm-pct">0%</div>
+  <div><h2>Your learning</h2><p id="hm-sub"></p><div id="hm-bar"></div><div class="go" id="hm-go"></div></div>
+ </div>
+ <div class="cards" id="hm-cards"></div>
+ <div class="further box">
+  <h3>Going further than the courses</h3>
+  <p>People who work in payment integrity and revenue cycle build this knowledge over years of working with claims. To close the gap faster:</p>
+  <ul>
+   <li><strong>Read the primary manuals</strong> when a lesson touches your work: the Medicare Claims Processing Manual (Pub. 100-04), Benefit Policy Manual (100-02), Program Integrity Manual (100-08) and the NCCI Policy Manual, all free on cms.gov.</li>
+   <li><strong>Read a real policy per week</strong> from a different payer, and write down its criteria as rules. It is the single best exercise for anyone building rules or policy tooling.</li>
+   <li><strong>Look at real remittances</strong> (de-identified) with a billing person on the provider side; reason codes teach faster than any article.</li>
+   <li><strong>Professional credentials</strong> experienced staff often hold: AAPC's coding (CPC) and auditing (CPMA) certificates, and HFMA's revenue cycle certificate (CRCR). Their study outlines double as a syllabus.</li>
+  </ul>
+ </div>
+</section>
+<section id="course" hidden></section>
+<section id="exam" hidden></section>
+
+<article id="start" hidden>
+<header><div class="kick">Lesson</div>
+<h2>Follow the money: who pays, who decides, and the four questions every claim answers</h2>
+<p class="dek">US healthcare is a payment system with medicine attached. Once you can trace a dollar from a paycheck or a tax bill to a doctor's bank account, every other topic in this academy has a place to hang.</p></header>
+
+<h3>The core idea: the patient is rarely the one who pays</h3>
+<p>In most industries the buyer pays the seller. In US healthcare, three parties are involved in almost every transaction: the <strong>patient</strong> receives care, the <strong>provider</strong> (a doctor, hospital, lab or equipment supplier) delivers it, and a <strong>payer</strong> (a health plan or a government program) pays most of the bill. The payer collected money in advance (as insurance premiums or taxes), pools it across many people, and pays providers when care happens. The patient pays only a slice, called <em>cost sharing</em>, and the size of that slice is set by the plan, not by the provider.</p>
+<p>That arrangement creates the central tension of the system. The provider wants to be paid fully and quickly. The payer wants to pay only for care that is covered, necessary and correctly billed, at the price it negotiated. Nearly all the software, rules and disputes you will meet in this field exist to manage that tension.</p>
+
+<h3>How big the system is</h3>
+<div class="bars" id="nhe-bars"></div>
+<p>CMS's actuaries reported in December 2026 that national health spending reached $5.7 trillion in 2025, up 7.6% from 2024, or $16,667 per person. Health care now takes 18.5% of the US economy, up from 18.1% a year earlier. Federal, state and local governments together paid for almost half of all spending.</p>
+<p>In the 2024 breakdown, hospital care was the largest category at about $1.6 trillion (31% of the total), private health insurance spending also reached about $1.6 trillion (31%), and Medicare spent about $1.1 trillion (21%). The money involved is so large that a 1% error rate in claims payment is tens of billions of dollars, which is why payment accuracy is an industry of its own.</p>
+
+<h3>The four flows of money</h3>
+<figure>
+<div class="scroll"><svg class="dg" data-d="money" role="img" aria-label="Money and claim flow between members, employers, government, health plans, providers, clearinghouses and vendors"></svg></div>
+<figcaption>Money flows into a pool from members, employers and government; the plan pays providers for claims that arrive through clearinghouses; its decisions are shaped by published rulebooks and by claim-editing vendors.</figcaption>
+</figure>
+<ol>
+<li><strong>Into the pool.</strong> Employers and employees pay premiums for job-based coverage; individuals pay premiums (often subsidized) for marketplace plans; workers and employers pay payroll taxes that fund Medicare; federal and state budgets fund Medicaid.</li>
+<li><strong>From government to private plans.</strong> For Medicare Advantage and most Medicaid members, the government pays a private plan a fixed amount per member per month (<em>capitation</em>), and the plan takes on the risk of paying the claims.</li>
+<li><strong>From plans to providers.</strong> Mostly per claim (fee-for-service), sometimes as capitation to a provider group, or as bonuses and penalties under value-based contracts.</li>
+<li><strong>From patients to providers.</strong> The member's cost share: deductible, copay or coinsurance, usually billed after the plan has processed the claim.</li>
+</ol>
+
+<h3>Three ways a provider gets paid</h3>
+<div class="tw scroll"><table class="stack"><thead><tr><th>Model</th><th>How it works</th><th>What it means for claims</th></tr></thead><tbody>
+<tr><td>Fee-for-service</td><td>A price per service, set by a fee schedule or contract</td><td>Every line on every claim is priced and paid; the dominant model</td></tr>
+<tr><td>Capitation</td><td>A fixed amount per patient per month, regardless of services used</td><td>Providers still send claims (often called <em>encounters</em>) so the plan can track care and quality, but they are not paid per line</td></tr>
+<tr><td>Value-based</td><td>Fee-for-service plus bonuses or penalties tied to cost and quality targets (shared savings, bundled payments, accountable care organizations)</td><td>Claims still flow and still get paid per line; the reconciliation happens later, often yearly</td></tr>
+</tbody></table></div>
+<p>The practical point: even in "value-based" arrangements, the claim is still the unit of record. That is why claims processing, editing and auditing remain the core of the industry.</p>
+
+<h3>The four questions on every claim line</h3>
+<div class="cols">
+ <div><h4>Who pays?</h4><p>Was the member covered on the date of service, by which plan, and is another insurer responsible first?</p><p><a href="#benefits">Lesson: How a health plan works</a></p></div>
+ <div><h4>Is it covered?</h4><p>Is the service a benefit of this plan, and was it medically necessary for this patient?</p><p><a href="#coverage">Lesson: Coverage</a></p></div>
+ <div><h4>Billed correctly?</h4><p>Do the codes, modifiers, units and dates follow coding and payment rules?</p><p><a href="#rules">Lesson: Payment rules</a></p></div>
+ <div><h4>How much?</h4><p>What does the contract or fee schedule say it is worth, and how much of that is the member's share?</p><p><a href="#pricing">Lesson: Pricing</a></p></div>
+</div>
+<p>A payer's claims system answers these in that order, for every line. Each answer comes from a different rulebook: enrollment data, benefit documents and medical policies, coding and payment policies, and contracts and fee schedules. A large share of payment errors come from a rulebook that was out of date or misread.</p>
+
+<h3>Who builds the machinery</h3>
+<ul>
+<li><strong>Core administrative platforms</strong> run a plan's enrollment, benefits, provider contracts and claims processing; large plans often run several.</li>
+<li><strong>Clearinghouses</strong> move standard electronic claims and remittances between thousands of providers and payers.</li>
+<li><strong>Payment integrity vendors</strong> sell claim editing, clinical review and audit services to plans. Lyric (formerly ClaimsXten), Cotiviti and Optum are well-known examples.</li>
+<li><strong>Revenue cycle vendors</strong> sell the mirror image to providers: eligibility checks, claim scrubbing, denial management and underpayment recovery.</li>
+</ul>
+
+<div class="box ex"><h4>Worked example: one office visit, four numbers</h4>
+<p>A patient with an employer PPO sees an in-network doctor. The doctor's office bills its standard charge; the plan's contract sets a much lower price.</p>
+<div class="tw scroll"><table class="stack"><thead><tr><th>Amount</th><th>Value</th><th>Who decides it</th></tr></thead><tbody>
+<tr><td>Billed charge</td><td>$250</td><td>The provider's own price list</td></tr>
+<tr><td>Allowed amount</td><td>$140</td><td>The contract between provider and plan</td></tr>
+<tr><td>Contractual write-off</td><td>$110</td><td>Billed minus allowed; the provider cannot collect it from anyone</td></tr>
+<tr><td>Member copay</td><td>$30</td><td>The member's benefit plan</td></tr>
+<tr><td>Plan payment</td><td>$110</td><td>Allowed minus the member's share</td></tr>
+</tbody></table></div>
+<p class="sample">Sample figures for teaching. The check: billed ($250) = write-off ($110) + member ($30) + plan ($110).</p></div>
+
+<div class="box warn"><h4>Common mistakes</h4><ul>
+<li>Treating the billed charge as the price. For in-network care it almost never is; the allowed amount is.</li>
+<li>Assuming "the insurance company" carries the risk. For self-funded employer plans, the employer pays the claims and the insurer only administers them.</li>
+<li>Assuming capitated or value-based care has no claims. Claims still flow and still drive quality, risk scores and audits.</li>
+<li>Thinking the patient pays first and gets reimbursed. That is rare in the US; the provider bills the plan, then bills the patient for their share.</li></ul></div>
+
+<div class="box"><h4>Engineer's lens</h4><ul>
+<li>Keep billed, allowed, member responsibility and paid as separate fields on every line. Most analytics bugs in this domain come from mixing them.</li>
+<li>Store money as exact decimals, never floating point, and check that every line balances: billed minus all adjustments equals paid.</li>
+<li>Every amount should trace to a claim line and a rule. If you can't explain a number from its inputs, nobody will trust the system.</li></ul></div>
+
+<dl class="terms"><dt>Payer</dt><dd>The organization that pays the claim: a health plan, employer plan or government program.</dd><dt>Allowed amount</dt><dd>The maximum the plan recognizes for a service, set by contract or fee schedule.</dd><dt>Cost sharing</dt><dd>The member's portion: deductible, copay and coinsurance.</dd><dt>Capitation</dt><dd>A fixed payment per member per month instead of per service.</dd><dt>Payment integrity</dt><dd>Everything a plan does to pay claims correctly: editing, review, audit and recovery.</dd></dl>
+
+<div class="quiz" data-q="start"></div>
+<div class="src">Sources: <ul>
+<li><a href="https://www.healthaffairs.org/doi/10.1377/hlthaff.2026.01637">Health Affairs: national health spending in 2025 (December 2026)</a></li>
+<li><a href="https://www.cms.gov/files/document/highlights.pdf">CMS: National Health Expenditures 2024 highlights</a></li>
+<li><a href="https://www.businesswire.com/news/home/20230423005068/en">ClaimsXten becomes Lyric (Business Wire, April 2023)</a></li></ul></div>
+</article>
+<article id="players" hidden>
+<header><div class="kick">Lesson</div>
+<h2>Line of business is the first column of every rule: know the payers and you know which rulebook applies</h2>
+<p class="dek">The same procedure can be covered, priced and reviewed differently depending on who pays. This lesson maps the payers, the providers and the contractors in between, with the numbers that matter in 2026.</p></header>
+
+<figure>
+<div class="scroll"><svg class="dg" data-d="lob" role="img" aria-label="Four main payer types and the rules each one follows"></svg></div>
+<figcaption>Four ways a US claim gets paid, and the rulebook each one must follow.</figcaption>
+</figure>
+
+<h3>Medicare: four parts, two paths</h3>
+<p>Medicare covers people 65 and older and some younger people with disabilities or kidney failure. It has four parts:</p>
+<div class="tw scroll"><table class="stack"><thead><tr><th>Part</th><th>Covers</th><th>Member costs in 2026</th></tr></thead><tbody>
+<tr><td>A: hospital insurance</td><td>Inpatient stays, skilled nursing, hospice, some home health</td><td>Usually no premium; $1,736 deductible per benefit period; $434 a day for days 61 to 90 in hospital</td></tr>
+<tr><td>B: medical insurance</td><td>Doctors, outpatient hospital, equipment, drugs given in clinics</td><td>$202.90 standard monthly premium; $283 yearly deductible; then usually 20% coinsurance</td></tr>
+<tr><td>C: Medicare Advantage</td><td>Parts A and B (and usually D) through a private plan</td><td>Plan-specific premiums, copays and a yearly out-of-pocket limit</td></tr>
+<tr><td>D: prescription drugs</td><td>Retail and mail-order drugs, through private plans</td><td>Plan-specific</td></tr>
+</tbody></table></div>
+<p>Beneficiaries choose between <strong>traditional Medicare</strong> (Parts A and B run by CMS, often with a private supplemental "Medigap" policy and a separate Part D plan) and <strong>Medicare Advantage</strong>. In 2026, 55% of eligible beneficiaries (about 35 million of roughly 64 million with both Parts A and B) are in Medicare Advantage. Growth has slowed, and most of the recent increase came from special needs plans: nearly 8.2 million people are now in them, mainly people eligible for both Medicare and Medicaid (dual eligibles).</p>
+<p>Traditional Medicare claims are processed by <strong>Medicare Administrative Contractors</strong> (MACs), private companies that each handle a geographic jurisdiction, plus four DME MACs for equipment and supplies. Medicare Advantage plans process their own claims, under their own contracts, but must cover what traditional Medicare covers.</p>
+
+<h3>Medicaid and CHIP</h3>
+<p>Medicaid covers people with low incomes, many people with disabilities and most long-term nursing home care. It is run by each state under federal rules, with the federal government paying a share that varies by state. The Children's Health Insurance Program (CHIP) covers children in families just above Medicaid limits. Forty-one states, including DC, have expanded Medicaid to most adults with incomes up to 138% of the poverty line.</p>
+<p>Enrollment is falling: KFF counted 72.8 million people in Medicaid and CHIP in August 2026, with Medicaid down 4.9 million (6%) in a year. Most states pay private managed care organizations (MCOs) a monthly amount per member to run the benefit, so a "Medicaid claim" is usually processed by a private plan following its state contract.</p>
+
+<h3>Commercial coverage</h3>
+<ul>
+<li><strong>Employer coverage</strong> is the largest source of insurance for people under 65, covering roughly half of Americans. Large employers mostly <strong>self-fund</strong>: they pay claims from their own money, hire an insurer or third-party administrator to run the plan (an "administrative services only" arrangement) and often buy stop-loss insurance against very large claims. Smaller employers more often buy <strong>fully insured</strong> plans, where the insurer carries the risk.</li>
+<li><strong>The individual market</strong>, mostly the ACA marketplaces. Enhanced federal subsidies expired at the end of 2025; 2026 open enrollment sign-ups fell about 5% to 23.1 million, the first decline since 2020, and enrollment that was actually paid for fell further, to 19.2 million in February 2026 from 21.8 million a year earlier.</li>
+</ul>
+
+<h3>Payers people forget</h3>
+<p>TRICARE (military families), the Veterans Health Administration, the Indian Health Service, workers' compensation and auto insurance all pay for care. They matter in claims work because they are often responsible <em>before</em> a health plan, so they come up in coordination of benefits and subrogation.</p>
+
+<h3>The providers</h3>
+<ul>
+<li><strong>Professional</strong>: physicians, nurse practitioners, therapists. Bill on the 837P.</li>
+<li><strong>Institutional</strong>: hospitals, skilled nursing facilities, home health agencies, hospices. Bill on the 837I.</li>
+<li><strong>Suppliers</strong>: durable medical equipment, labs, ambulance, pharmacies.</li>
+<li><strong>Organizations</strong>: health systems that own hospitals and physician groups; independent practices; federally qualified health centers; critical access hospitals (small rural hospitals that Medicare pays on a cost basis); accountable care organizations that take on shared financial risk.</li>
+</ul>
+<p>Each provider has a National Provider Identifier (NPI): Type 1 for an individual clinician, Type 2 for an organization. A claim usually carries both: the billing organization and the clinician who rendered the service.</p>
+
+<h3>The contractors in between</h3>
+<div class="tw scroll"><table class="stack"><thead><tr><th>Contractor</th><th>Role</th></tr></thead><tbody>
+<tr><td>MACs</td><td>Process and pay traditional Medicare claims; write local coverage determinations; handle first-level appeals</td></tr>
+<tr><td>Recovery Audit Contractors</td><td>Review paid Medicare claims and recover overpayments, paid on contingency</td></tr>
+<tr><td>Unified Program Integrity Contractors</td><td>Investigate suspected fraud in Medicare and Medicaid</td></tr>
+<tr><td>Qualified Independent Contractors</td><td>Handle second-level Medicare appeals</td></tr>
+<tr><td>CERT contractors</td><td>Sample paid claims to measure the improper payment rate</td></tr>
+<tr><td>Benefit managers</td><td>Run specialty benefits for plans: pharmacy (PBMs), radiology, cardiology, therapy</td></tr>
+</tbody></table></div>
+
+<div class="box ex"><h4>Worked example: the same knee MRI, four payers</h4>
+<div class="tw scroll"><table class="stack"><thead><tr><th>Payer</th><th>Prior authorization</th><th>Price comes from</th><th>Member pays</th></tr></thead><tbody>
+<tr><td>Traditional Medicare</td><td>Usually not required</td><td>Medicare fee schedules, through the MAC</td><td>20% after the $283 Part B deductible</td></tr>
+<tr><td>Medicare Advantage HMO</td><td>Often required, sometimes through a radiology benefit manager</td><td>The plan's contract with the imaging center</td><td>A plan copay</td></tr>
+<tr><td>Medicaid MCO</td><td>Often required</td><td>The state fee schedule or MCO contract</td><td>Little or nothing</td></tr>
+<tr><td>Employer PPO (self-funded)</td><td>Depends on the plan's list</td><td>The network contract, often a percentage of Medicare</td><td>Deductible, then coinsurance</td></tr>
+</tbody></table></div>
+<p class="sample">Typical patterns, not rules for any specific plan.</p></div>
+
+<div class="box warn"><h4>Common mistakes</h4><ul>
+<li>Treating "Medicare" as one payer. Traditional Medicare differs by MAC jurisdiction, and each Medicare Advantage plan adds its own rules.</li>
+<li>Confusing Medicare Advantage with Medigap. MA replaces traditional Medicare; Medigap supplements it.</li>
+<li>Mixing up payer, plan and group. One insurer runs many plans and products, each sold to many employer groups, each with its own benefits.</li>
+<li>Forgetting dual eligibles. Medicare pays first, Medicaid second, and special needs plans may combine both.</li></ul></div>
+
+<div class="box"><h4>Engineer's lens</h4><ul>
+<li>Model payer, line of business, product, plan, group and member as separate entities. Collapsing them is very expensive to undo.</li>
+<li>Clearinghouse payer IDs, plan IDs and group numbers are different identifiers; never use one as another.</li>
+<li>Put line of business, state and effective dates on every rule and every claim from day one.</li></ul></div>
+
+<dl class="terms"><dt>Line of business</dt><dd>The category of coverage: Medicare Advantage, Medicaid, commercial, marketplace and so on.</dd><dt>MAC</dt><dd>Medicare Administrative Contractor, which processes traditional Medicare claims for a region.</dd><dt>Self-funded plan</dt><dd>An employer plan that pays its own claims and hires an administrator.</dd><dt>Dual eligible</dt><dd>A person covered by both Medicare and Medicaid.</dd><dt>NPI</dt><dd>National Provider Identifier: Type 1 individual, Type 2 organization.</dd></dl>
+
+<div class="quiz" data-q="players"></div>
+<div class="src">Sources: <ul>
+<li><a href="https://www.kff.org/medicare/medicare-advantage-in-2026-enrollment-update-and-key-trends/">KFF: Medicare Advantage in 2026</a></li>
+<li><a href="https://www.cms.gov/newsroom/fact-sheets/2026-medicare-parts-b-premiums-deductibles">CMS: 2026 Medicare Parts A and B premiums and deductibles</a></li>
+<li><a href="https://kff.org/medicaid/medicaid-enrollment-tracker">KFF: Medicaid/CHIP enrollment tracker</a></li>
+<li><a href="https://www.medicaid.gov/medicaid/program-information/medicaid-and-chip-enrollment-data/report-highlights?stream=top">Medicaid.gov: enrollment snapshot</a></li>
+<li><a href="https://www.fiercehealthcare.com/payers/cms-years-open-enrollment-brought-fewer-signups-higher-premiums-fewer-silver-sign-ups">Fierce Healthcare: 2026 open enrollment report</a></li>
+<li><a href="https://www.kff.org/affordable-care-act/how-has-aca-marketplace-enrollment-changed-across-states-in-2026/">KFF: marketplace enrollment changes in 2026</a></li></ul></div>
+</article>
+<article id="benefits" hidden>
+<header><div class="kick">Lesson</div>
+<h2>A health plan is a promise to pay a share of an allowed amount, and every claim moves the member's counters</h2>
+<p class="dek">Deductibles, coinsurance, out-of-pocket limits, networks, coordination of benefits and the economics behind them. You can't say what "should have been paid" without this.</p></header>
+
+<h3>The cost-sharing machine</h3>
+<p>The member's share of a covered, in-network service is worked out from the <strong>allowed amount</strong>, in this order:</p>
+<ol>
+<li><strong>Deductible</strong>: the member pays everything until they have paid this much in the plan year. Some services skip it; under the ACA, recommended preventive care must be covered with no cost share at all.</li>
+<li><strong>Copay or coinsurance</strong>: after the deductible, the member pays a fixed amount (copay) or a percentage (coinsurance) of each service.</li>
+<li><strong>Out-of-pocket maximum</strong>: once the member's spending reaches this cap, the plan pays 100% of covered in-network services for the rest of the year. For 2026, ACA rules cap it at $10,600 for one person and $21,200 for a family, rising to $12,000 and $24,000 in 2027.</li>
+</ol>
+<p>Premiums never count toward the deductible or the out-of-pocket maximum, and neither do out-of-network bills in most plans.</p>
+
+<h3>Three claims, three outcomes</h3>
+<div class="bars" id="cs-bars"></div>
+<p class="sample">Sample plan: $1,500 deductible, 20% coinsurance, $4,000 out-of-pocket maximum.</p>
+<div class="tw scroll"><table class="stack"><thead><tr><th>Claim</th><th>Allowed</th><th>Member state before</th><th>Member pays</th><th>Plan pays</th></tr></thead><tbody>
+<tr><td>A. Office visit in January</td><td>$200</td><td>Nothing paid yet</td><td>$200 (all deductible)</td><td>$0</td></tr>
+<tr><td>B. MRI in March</td><td>$1,000</td><td>$1,200 of deductible left</td><td>$1,000 (all deductible)</td><td>$0</td></tr>
+<tr><td>C. Outpatient surgery in May</td><td>$20,000</td><td>$300 of deductible left; $2,800 left to the out-of-pocket max</td><td>$300 deductible + $2,500 coinsurance (stopped by the cap at $2,800)</td><td>$17,200</td></tr>
+</tbody></table></div>
+<p>Claim C shows why you can't apply "20%" blindly: 20% of the remaining $19,700 would be $3,940, but the out-of-pocket cap stops the member's share at $2,800 in total.</p>
+
+<h3>Families and embedded limits</h3>
+<p>Family plans have both individual and family amounts. With an <strong>embedded</strong> design, each person has their own deductible and limit inside the family total, so one very sick family member stops paying once they reach the individual limit. ACA rules require the out-of-pocket maximum to be embedded: no single person can be asked to pay more than the self-only limit, even on family coverage. Some deductibles are <strong>aggregate</strong> (non-embedded), where the whole family amount must be met first.</p>
+
+<h3>Accumulators</h3>
+<p>Plans track running totals per member and per family for the plan year: deductible met, out-of-pocket spent, visits used against limits. Each processed claim updates them, so <strong>the same claim can produce a different member share depending on which claims were processed before it</strong>. A claim that is later reversed must give back its accumulator amounts, and the claims processed after it may then need to be redone. Medical and pharmacy claims often share accumulators, so two systems must exchange totals in near real time.</p>
+
+<h3>Reading an explanation of benefits</h3>
+<div class="claim" role="figure" aria-label="Sample explanation of benefits">
+ <div class="h"><div><small>Member</small>Sample member, family plan</div><div><small>Provider</small>Sample Surgery Center (in network)</div><div><small>Claim</small>Outpatient surgery, 05/12/2026</div></div>
+ <div class="scroll"><table><thead><tr><th>Billed</th><th>Allowed</th><th>Not covered / discount</th><th>Deductible</th><th>Coinsurance</th><th>Plan paid</th><th>You owe</th></tr></thead>
+ <tbody><tr><td>$48,000</td><td>$20,000</td><td>$28,000</td><td>$300</td><td>$2,500</td><td>$17,200</td><td>$2,800</td></tr></tbody></table></div>
+ <div class="h"><div><small>Deductible met this year</small>$1,500 of $1,500</div><div><small>Out-of-pocket spent</small>$4,000 of $4,000 (reached)</div><div><small>Remark</small>Your provider may not bill you more than "You owe"</div></div>
+</div>
+<p class="sample">Sample EOB, made up for teaching (claim C above). An EOB is not a bill; it explains the plan's decision.</p>
+
+<h3>Networks and plan types</h3>
+<ul>
+<li><strong>HMO</strong>: a primary care doctor coordinates care; referrals needed; out-of-network not covered except emergencies.</li>
+<li><strong>PPO</strong>: no referrals; out-of-network covered at higher cost, usually with a separate deductible.</li>
+<li><strong>EPO</strong>: PPO-like freedom, but in-network only.</li>
+<li><strong>POS</strong>: an HMO with some out-of-network coverage.</li>
+<li><strong>High-deductible plans</strong>, often paired with a tax-advantaged health savings account.</li>
+</ul>
+<p>Out-of-network providers have no contract, so they may bill the patient the difference between their charge and what the plan allows (<strong>balance billing</strong>), except where the No Surprises Act or state law forbids it, covered in the laws lesson.</p>
+
+<h3>Coordination of benefits: who pays first</h3>
+<figure>
+<div class="scroll"><svg class="dg" data-d="cob" role="img" aria-label="Coordination of benefits: primary plan pays first, secondary plan pays some of the rest, member pays what remains"></svg></div>
+<figcaption>The primary plan processes the claim as if it were the only coverage; the secondary plan processes what is left, using the primary plan's payment.</figcaption>
+</figure>
+<p>When a person has two coverages, standard rules decide the order:</p>
+<ul>
+<li>A plan that covers you as an employee pays before one that covers you as a dependent.</li>
+<li>For children covered by both parents' plans, the <strong>birthday rule</strong>: the parent whose birthday comes earlier in the year has the primary plan.</li>
+<li>Coverage through active employment pays before COBRA or retiree coverage.</li>
+<li>For Medicare beneficiaries still working at an employer with 20 or more employees, the employer plan pays first (Medicare Secondary Payer rules).</li>
+<li>Medicaid is almost always the <strong>payer of last resort</strong>.</li>
+</ul>
+<p>Getting the order wrong is a classic overpayment: the plan pays as primary when another insurer should have, then has to recover the money.</p>
+
+<h3>How plans make money</h3>
+<p>A commercial plan's margin is premiums minus medical costs minus administration. The ACA limits margins with a <strong>medical loss ratio</strong> rule: at least 80% (individual and small group) or 85% (large group) of premium must go to care and quality, or the plan pays rebates.</p>
+<p>Medicare Advantage plans receive a monthly payment per member from CMS, based on the plan's bid against a county benchmark, adjusted by a <strong>risk score</strong> calculated from the member's diagnoses (the CMS-HCC model), plus bonuses for high quality-star ratings. For 2026, CMS finished moving MA payments onto the newer V28 version of that model, which removed many diagnosis codes from the payment calculation. Medicaid managed care plans receive a fixed per-member amount from the state.</p>
+<p>Under fixed per-member revenue, every dollar of medical cost avoided goes almost straight to margin. That is the economic engine behind payment integrity, prior authorization and network management.</p>
+
+<div class="box warn"><h4>Common mistakes</h4><ul>
+<li>Applying coinsurance to the billed charge instead of the allowed amount.</li>
+<li>Ignoring the out-of-pocket cap partway through a claim, as in claim C.</li>
+<li>Assuming the member share on a claim is fixed. It depends on accumulator state when the claim was processed.</li>
+<li>Treating the EOB as a bill, or the provider's statement as the plan's decision.</li></ul></div>
+
+<div class="box"><h4>Engineer's lens</h4><ul>
+<li>When comparing what was paid with what should have been, compare allowed amounts first. Allowed differences are pricing problems; paid-only differences are usually cost-share timing.</li>
+<li>Accumulators are ordered state. Reprocessing one claim can change the member share on every later claim that year; design for replay.</li>
+<li>Family accumulators, plan-year resets, mid-year plan changes and coordination of benefits are the edge cases that break naive logic. Put them in test data on purpose.</li></ul></div>
+
+<dl class="terms"><dt>Deductible</dt><dd>What the member pays each year before most cost sharing begins.</dd><dt>Coinsurance</dt><dd>A percentage of the allowed amount paid by the member after the deductible.</dd><dt>Out-of-pocket maximum</dt><dd>The yearly cap on the member's cost sharing for covered in-network care.</dd><dt>Accumulator</dt><dd>A running total of a member's deductible and out-of-pocket spending.</dd><dt>Coordination of benefits</dt><dd>The rules that decide which of two plans pays first.</dd><dt>Medical loss ratio</dt><dd>The share of premium spent on care and quality.</dd></dl>
+
+<div class="quiz" data-q="benefits"></div>
+<div class="src">Sources: <ul>
+<li><a href="https://www.healthcare.gov/glossary/out-of-pocket-maximum-limit/">HealthCare.gov: out-of-pocket maximum</a></li>
+<li><a href="https://baldwin.com/compliance/2027-aca-out-of-pocket-maximums-released/">Baldwin: 2027 ACA out-of-pocket maximums</a></li>
+<li><a href="https://www.cms.gov/files/document/cy-2026-risk-adjustment-implementation-memo-g.pdf">CMS: CY 2026 risk adjustment implementation memo</a></li>
+<li><a href="https://www.kff.org/medicare/decoding-medicare-advantage-coding-intensity/">KFF: Decoding Medicare Advantage coding intensity</a></li></ul></div>
+</article>
+<article id="law" hidden>
+<header><div class="kick">Lesson</div>
+<h2>A handful of laws decide the formats, privacy rules, deadlines and dispute paths every system must follow</h2>
+<p class="dek">You don't need to be a lawyer. You need to know which law a requirement comes from, because that tells you how strict it is, who enforces it and what happens if you get it wrong.</p></header>
+
+<h3>HIPAA: privacy, security and the standard transactions</h3>
+<p>The Health Insurance Portability and Accountability Act of 1996, strengthened by the HITECH Act in 2009, does three things engineers run into constantly.</p>
+<ul>
+<li><strong>Privacy Rule.</strong> Protects <em>protected health information</em> (PHI): health information that can identify a person, held by a health plan, a clearinghouse or a provider that bills electronically (the "covered entities"). PHI may be used for treatment, payment and health care operations without separate consent, but access should be limited to the <em>minimum necessary</em>. Vendors that handle PHI for a covered entity are <strong>business associates</strong> and must sign a business associate agreement.</li>
+<li><strong>Security Rule.</strong> Requires administrative, physical and technical safeguards for electronic PHI: risk assessments, access controls, audit logs, encryption, workforce training.</li>
+<li><strong>Transactions and code sets.</strong> Requires standard electronic formats (the X12 version 5010 family) and standard code sets for the core business of health care.</li>
+</ul>
+<div class="tw scroll"><table class="stack"><thead><tr><th>Transaction</th><th>What it carries</th></tr></thead><tbody>
+<tr><td>837 (P, I, D)</td><td>Claims: professional, institutional, dental</td></tr>
+<tr><td>835</td><td>Remittance advice: what was paid, adjusted and why</td></tr>
+<tr><td>270 / 271</td><td>Eligibility and benefits inquiry and response</td></tr>
+<tr><td>276 / 277</td><td>Claim status inquiry and response</td></tr>
+<tr><td>278</td><td>Prior authorization request and response</td></tr>
+<tr><td>834</td><td>Enrollment: employers and exchanges sending member enrollments to plans</td></tr>
+<tr><td>820</td><td>Premium payment</td></tr>
+</tbody></table></div>
+<p>HITECH added breach notification: a breach of unsecured PHI must be reported to affected individuals without unreasonable delay and within 60 days of discovery, to HHS, and to the media when it affects more than 500 residents of a state.</p>
+<p>De-identified data is not PHI. HIPAA recognizes two methods: remove 18 listed types of identifiers (the <em>Safe Harbor</em> method, which includes names, most geographic detail below state level, all date elements except year, and record numbers) or obtain an expert's statistical determination that re-identification risk is very small.</p>
+
+<h3>ERISA: employer plans and their claim deadlines</h3>
+<p>The Employee Retirement Income Security Act of 1974 governs private employer benefit plans. For self-funded plans it largely displaces state insurance law, which is why many state coverage mandates don't apply to them. Its claims procedure rule sets federal deadlines for decisions: generally 72 hours for urgent care claims, 15 days for other pre-service requests and 30 days for post-service claims, with at least 180 days for the member to appeal a denial.</p>
+
+<h3>The Affordable Care Act</h3>
+<ul>
+<li>Ten categories of <strong>essential health benefits</strong> for individual and small-group plans, and no lifetime or annual dollar limits on them.</li>
+<li>No exclusions for pre-existing conditions.</li>
+<li>Recommended <strong>preventive services</strong> with no cost sharing, a common source of claim edits and audits.</li>
+<li>Annual <strong>out-of-pocket limits</strong>: $10,600 self-only and $21,200 family for 2026; $12,000 and $24,000 for 2027.</li>
+<li>The <strong>medical loss ratio</strong> rule (80% or 85% of premium on care and quality).</li>
+<li>Internal appeals and independent <strong>external review</strong> for non-grandfathered plans.</li>
+<li>The marketplaces with income-based premium tax credits, and the Medicaid expansion option.</li>
+</ul>
+
+<h3>The No Surprises Act</h3>
+<p>Since 2022, the No Surprises Act protects patients from surprise balance bills for emergency care, for non-emergency care from out-of-network clinicians at in-network facilities (an anesthesiologist at an in-network hospital, for example) and for air ambulance. The patient pays only their in-network cost share; the plan and the provider settle the rest between themselves.</p>
+<figure>
+<div class="scroll"><svg class="dg" data-d="nsa" role="img" aria-label="No Surprises Act flow from out-of-network bill to binding arbitration"></svg></div>
+<figcaption>The patient pays only in-network cost share; the plan pays or denies within 30 days; the parties negotiate for 30 days; then an arbitrator picks one side's final offer.</figcaption>
+</figure>
+<p>The key benchmark is the <strong>qualifying payment amount</strong> (QPA), roughly the plan's median in-network rate for the service. Arbitration has grown far beyond expectations: providers started 2.6 million new disputes in 2025, up 77% from 2024, compared with an original federal estimate of about 22,000 a year, and providers win about 85% of decided cases. A final rule on how the dispute process operates was published on June 4, 2026.</p>
+<p>The act also requires providers to give uninsured and self-pay patients a <strong>good faith estimate</strong> of charges in advance; if the final bill is at least $400 more than the estimate, the patient can use a federal dispute process.</p>
+
+<h3>Price transparency and interoperability</h3>
+<ul>
+<li><strong>Hospital price transparency</strong> (since 2021): hospitals must publish machine-readable files of their charges and negotiated rates.</li>
+<li><strong>Transparency in Coverage</strong> (since 2022): health plans must publish machine-readable files of in-network negotiated rates and out-of-network allowed amounts. Together these are the largest public datasets of US health care prices.</li>
+<li>The <strong>21st Century Cures Act</strong> (2016) prohibits "information blocking" by providers and health IT companies.</li>
+<li>CMS's interoperability and prior authorization rule requires FHIR-based APIs from Medicare Advantage, Medicaid, CHIP and marketplace plans by 2027 (covered in the prior authorization lesson).</li>
+</ul>
+
+<h3>Mental health parity</h3>
+<p>The Mental Health Parity and Addiction Equity Act requires plans that cover mental health and substance use care to apply no stricter financial requirements or treatment limits, including prior authorization, than for medical and surgical care. A stronger 2024 rule was finalized, but in 2025 the federal agencies said they would not enforce its new provisions while they reconsider it. Parity remains a frequent audit and litigation topic.</p>
+
+<h3>Fraud and abuse laws</h3>
+<p>The False Claims Act, the Anti-Kickback Statute, the Stark physician self-referral law and the exclusion rules are covered in the fraud lesson. They matter here for one reason: they shape how findings may be worded and who may act on them.</p>
+
+<h3>State law</h3>
+<ul>
+<li>States regulate fully insured plans: coverage mandates, network adequacy, rate review.</li>
+<li><strong>Prompt-pay laws</strong> set deadlines for paying clean claims and charge interest on late payments.</li>
+<li><strong>Prior authorization laws</strong>: response deadlines, and "gold-carding" exemptions for providers with high approval rates (Texas passed the first in 2021).</li>
+<li>Many states limit how far back a plan can recover overpayments.</li>
+<li>State Medicaid programs set their own coverage, fee schedules and managed care contracts within federal rules.</li>
+</ul>
+
+<h3>The 2025 reconciliation law and Medicaid</h3>
+<p>The 2025 budget reconciliation law requires states to apply work and community engagement requirements to Medicaid expansion adults from January 1, 2027 (some states may get delays), and to check those adults' eligibility every six months instead of yearly. Expect more coverage churn: more eligibility denials at the front desk and more retroactive terminations that turn into overpayments on the plan side.</p>
+
+<div class="box ex"><h4>Worked example: which law is behind this requirement?</h4>
+<div class="tw scroll"><table class="stack"><thead><tr><th>Requirement you're handed</th><th>Source</th></tr></thead><tbody>
+<tr><td>"Claims must arrive as 837 files, not PDFs"</td><td>HIPAA transactions standards</td></tr>
+<tr><td>"Engineers may only see the claim fields they need"</td><td>HIPAA minimum necessary standard</td></tr>
+<tr><td>"Flu shots must pay with no copay"</td><td>ACA preventive services</td></tr>
+<tr><td>"This out-of-network ER claim must be priced off the median in-network rate"</td><td>No Surprises Act</td></tr>
+<tr><td>"Pay clean claims within 30 days or add interest"</td><td>State prompt-pay law</td></tr>
+<tr><td>"Answer urgent pre-service requests within 72 hours" (self-funded plan)</td><td>ERISA claims procedure rule</td></tr>
+</tbody></table></div></div>
+
+<div class="box warn"><h4>Common mistakes</h4><ul>
+<li>Calling data "anonymized" because names were removed. Dates of service and ZIP codes alone can identify people.</li>
+<li>Assuming state insurance rules apply to every commercial plan. Self-funded employer plans mostly follow ERISA instead.</li>
+<li>Pricing surprise-billing claims from a contract fee schedule; there is no contract.</li>
+<li>Treating "HIPAA compliant" as a product feature. Compliance is about how an organization handles data, not a checkbox.</li></ul></div>
+
+<div class="box"><h4>Engineer's lens</h4><ul>
+<li>Decide where PHI may live, who can see it and how access is logged before the first real file arrives. Retrofitting is painful.</li>
+<li>Demo and test data should be synthetic or properly de-identified by Safe Harbor or expert determination.</li>
+<li>Never copy production claims to laptops or personal cloud accounts, even for debugging. Make the safe path the easy path.</li>
+<li>Store the state and line of business on every claim and rule; many legal requirements fork on them.</li></ul></div>
+
+<dl class="terms"><dt>PHI</dt><dd>Protected health information: identifiable health data held by a covered entity or business associate.</dd><dt>Business associate</dt><dd>A vendor that handles PHI on behalf of a covered entity, under a signed agreement.</dd><dt>X12 5010</dt><dd>The HIPAA-mandated version of the electronic claims and remittance standards.</dd><dt>QPA</dt><dd>Qualifying payment amount, the benchmark rate in surprise-billing disputes.</dd><dt>IDR</dt><dd>Independent dispute resolution: No Surprises Act arbitration.</dd></dl>
+
+<div class="quiz" data-q="law"></div>
+<div class="src">Sources: <ul>
+<li><a href="https://www.healthcare.gov/glossary/out-of-pocket-maximum-limit/">HealthCare.gov: out-of-pocket maximum</a></li>
+<li><a href="https://baldwin.com/compliance/2027-aca-out-of-pocket-maximums-released/">Baldwin: 2027 ACA out-of-pocket maximums</a></li>
+<li><a href="https://www.beckerspayer.com/research-analysis/no-surprises-dispute-volume-grows-77-in-one-year-pushing-total-idr-costs-past-22b/">Becker's: No Surprises dispute volume</a></li>
+<li><a href="https://www.healthaffairs.org/content/forefront/long-awaited-no-surprises-act-rule-finalized-1786106891322">Health Affairs: IDR operations final rule</a></li>
+<li><a href="https://www.kff.org/medicaid/issue-brief/a-closer-look-at-the-work-requirement-provisions-in-the-2025-federal-budget-reconciliation-law/">KFF: Medicaid work requirement provisions</a></li></ul></div>
+</article>
+<article id="codes" hidden>
+<header><div class="kick">Lesson</div>
+<h2>A claim is a set of coded lines, and every coverage or payment rule is a test on those codes</h2>
+<p class="dek">Learn the code sets well enough to read a claim like a coder and store it like an engineer. Most data bugs in this domain are code-format bugs.</p></header>
+
+<div class="claim" role="figure" aria-label="Sample professional claim with three lines">
+ <div class="h">
+  <div><small>Form</small>837P (professional)</div>
+  <div><small>Billing NPI</small>1234567893</div>
+  <div><small>Taxonomy</small>207X00000X (orthopaedic surgery)</div>
+  <div><small>Place of service</small>11 (office)</div>
+  <div><small>Diagnosis A</small>M17.11 primary osteoarthritis, right knee</div>
+ </div>
+ <div class="scroll"><table><thead><tr><th>Line</th><th>Date</th><th>Code</th><th>Modifier</th><th>Units</th><th>Dx pointer</th><th>Charge</th></tr></thead>
+ <tbody><tr><td>1</td><td>03/02/2026</td><td>99214 office visit, moderate complexity</td><td>25</td><td>1</td><td>A</td><td>$180</td></tr>
+ <tr><td>2</td><td>03/02/2026</td><td>20610 injection, major joint</td><td>RT</td><td>1</td><td>A</td><td>$150</td></tr>
+ <tr><td>3</td><td>03/02/2026</td><td>J3301 triamcinolone acetonide, per 10 mg</td><td></td><td>4</td><td>A</td><td>$20</td></tr></tbody></table></div>
+</div>
+<p class="sample">Sample claim, made up for teaching. Line 3 bills 40 mg as 4 units because the code's billing unit is 10 mg.</p>
+
+<h3>Diagnoses: ICD-10-CM</h3>
+<p>ICD-10-CM codes say <em>why</em> a service was done. They are 3 to 7 characters: a letter, then digits and letters. The first three characters are the category (M17 is osteoarthritis of the knee); the next ones add detail such as cause, body site, laterality and severity (M17.11: primary, right knee). Injury codes take a seventh character for the encounter: A initial, D subsequent, S sequela. When a code needs a seventh character but is shorter than six, the placeholder X fills the gap.</p>
+<p>The code set is maintained by the CDC's National Center for Health Statistics. New, revised and deleted codes take effect each <strong>October 1</strong>, with occasional April updates. A claim is checked against the codes valid on its date of service.</p>
+
+<h3>Inpatient procedures: ICD-10-PCS</h3>
+<p>Hospital inpatient procedures use ICD-10-PCS, maintained by CMS: exactly seven characters, each with a fixed meaning (section, body system, root operation, body part, approach, device, qualifier). Because every position means something, PCS codes are built, not memorized. They are used only on inpatient hospital claims.</p>
+
+<h3>Services: CPT and HCPCS Level II</h3>
+<p><strong>CPT</strong> (HCPCS Level I), owned by the American Medical Association, describes what clinicians do. Category I codes are five digits, grouped in sections:</p>
+<div class="tw scroll"><table class="stack"><thead><tr><th>Range</th><th>Section</th></tr></thead><tbody>
+<tr><td>99202–99499</td><td>Evaluation and management (visits)</td></tr>
+<tr><td>00100–01999</td><td>Anesthesia</td></tr>
+<tr><td>10004–69990</td><td>Surgery, by body system</td></tr>
+<tr><td>70010–79999</td><td>Radiology</td></tr>
+<tr><td>80047–89398</td><td>Pathology and laboratory</td></tr>
+<tr><td>90281–99199, 99500–99607</td><td>Medicine (vaccines, therapy, cardiology tests and more)</td></tr>
+</tbody></table></div>
+<p>Category II codes (four digits and F) track quality measures and pay nothing; Category III codes (four digits and T) cover emerging technology. CPT updates mainly on January 1, with some codes released quarterly.</p>
+<p><strong>HCPCS Level II</strong>, maintained by CMS, covers what CPT doesn't: a letter and four digits. Common groups: A (transport and supplies), E (durable medical equipment), G (procedures and services, often Medicare-specific), J (drugs given other than by mouth), K (temporary equipment codes), L (orthotics and prosthetics), Q (temporary codes), S (private-payer codes), T (state Medicaid codes), V (vision and hearing). It updates quarterly.</p>
+
+<h3>Modifiers</h3>
+<p>Two-character modifiers add context to a CPT or HCPCS code. Some change payment (26 professional component, 50 bilateral, 51 multiple procedures); some unlock payment that would otherwise be bundled (25, 59, XS); some are informational (RT, LT). A professional claim line can carry up to four. The coding lesson covers the important ones in depth.</p>
+
+<h3>The other codes on a claim</h3>
+<div class="tw scroll"><table class="stack"><thead><tr><th>Code</th><th>Format</th><th>Says</th></tr></thead><tbody>
+<tr><td>Place of service</td><td>2 digits: 11 office, 21 inpatient, 22 outpatient hospital, 23 emergency room, 02 and 10 telehealth</td><td>Where a professional service happened; drives facility versus non-facility pricing</td></tr>
+<tr><td>Revenue code</td><td>4 digits with a leading zero, e.g. 0450 emergency room</td><td>Hospital department or cost centre on institutional claims</td></tr>
+<tr><td>Type of bill</td><td>4 digits, e.g. 0111 inpatient hospital, original claim</td><td>Facility type, care type and claim frequency on institutional claims</td></tr>
+<tr><td>NPI</td><td>10 digits with a check digit</td><td>Who billed and who rendered</td></tr>
+<tr><td>Taxonomy</td><td>10 characters, e.g. 207X00000X</td><td>The provider's specialty</td></tr>
+<tr><td>NDC</td><td>10 digits on the package (4-4-2, 5-3-2 or 5-4-1), sent as 11 digits (5-4-2) on claims</td><td>The exact drug product and package size</td></tr>
+</tbody></table></div>
+<p>To turn a 10-digit NDC into the 11-digit billing format, add a leading zero to whichever segment is short: 1234-5678-90 becomes 01234-5678-90; 12345-678-90 becomes 12345-0678-90.</p>
+
+<h3>Inside the electronic claim</h3>
+<p>The 837 is organized in nested "loops". You don't need to memorize them, but knowing the shape helps when reading files or specs:</p>
+<div class="tw scroll"><table class="stack"><thead><tr><th>Loop</th><th>Holds</th></tr></thead><tbody>
+<tr><td>1000A / 1000B</td><td>Who sent the file and who receives it</td></tr>
+<tr><td>2000A / 2010AA</td><td>Billing provider: NPI, tax ID, address</td></tr>
+<tr><td>2000B / 2010BA / 2010BB</td><td>Subscriber (the member) and the payer</td></tr>
+<tr><td>2000C</td><td>The patient, when different from the subscriber (for example a child)</td></tr>
+<tr><td>2300</td><td>Claim header: claim number, total charge, place of service, frequency code, up to 12 diagnosis codes, prior authorization number</td></tr>
+<tr><td>2310</td><td>Other providers on the claim, such as the rendering or referring clinician</td></tr>
+<tr><td>2400</td><td>Service lines: code, modifiers, charge, units, date, diagnosis pointers (up to four)</td></tr>
+<tr><td>2430</td><td>Line adjudication from a prior payer, used when billing a secondary plan</td></tr>
+</tbody></table></div>
+<p>Diagnosis codes are sent <strong>without the decimal point</strong> (M1711, not M17.11). Payers decide and pay per line, which is why one claim can be partly paid and partly denied.</p>
+
+<div class="box ex"><h4>Worked example: what could happen to each line of the sample claim</h4>
+<ul>
+<li><strong>Line 1, 99214-25.</strong> A visit on the same day as a minor procedure is normally included in the procedure's payment. Modifier 25 claims it was significant and separate; a payer may pay it, deny it as bundled, or ask for records.</li>
+<li><strong>Line 2, 20610-RT.</strong> Diagnosis M17.11 (right knee) matches the RT modifier. If the payer's policy requires earlier conservative treatment, the claim might pass on codes alone but fail a later review.</li>
+<li><strong>Line 3, J3301 × 4.</strong> 4 units = 40 mg, a usual knee dose. Forty units would be 400 mg and should trip a unit limit edit.</li>
+</ul></div>
+
+<div class="box warn"><h4>Common mistakes</h4><ul>
+<li>Storing codes as numbers. Revenue code 0450 becomes 450, NDCs lose leading zeros, and CPT Category II and III codes contain letters. Store all codes as strings.</li>
+<li>Mixing 10-digit and 11-digit NDCs in one table without normalizing.</li>
+<li>Validating codes against today's code set instead of the one valid on the date of service.</li>
+<li>Showing ICD-10 codes with and without decimals inconsistently, so joins silently fail.</li></ul></div>
+
+<div class="box"><h4>Engineer's lens</h4><ul>
+<li>Treat every code set as versioned reference data with effective and termination dates, loaded from official files.</li>
+<li>Validate every code, extracted or entered, against the right version. It's the cheapest quality check in the domain.</li>
+<li><strong>Licensing:</strong> CPT codes and descriptors belong to the AMA and need a license to use in a product. ICD-10-CM and HCPCS Level II are public.</li>
+<li>Ranges such as "J9000–J9999" or "E11.x" need one documented expansion rule, applied everywhere.</li></ul></div>
+
+<dl class="terms"><dt>ICD-10-CM</dt><dd>Diagnosis codes, updated each October 1.</dd><dt>ICD-10-PCS</dt><dd>Seven-character inpatient procedure codes.</dd><dt>CPT</dt><dd>AMA's procedure and service codes (HCPCS Level I).</dd><dt>HCPCS Level II</dt><dd>CMS codes for drugs, supplies, equipment and other services.</dd><dt>Diagnosis pointer</dt><dd>The link from a service line to the diagnoses that justify it.</dd><dt>NDC</dt><dd>National Drug Code, identifying a drug product and package.</dd></dl>
+
+<div class="quiz" data-q="codes"></div>
+</article>
+<article id="journey" hidden>
+<header><div class="kick">Lesson</div>
+<h2>From the front desk to the remittance: the checkpoints a claim passes, and how to read what comes back</h2>
+<p class="dek">Know where each check happens, which file carries the answer, and how the numbers on a remittance must balance. Most products in this field move a check earlier or explain one better.</p></header>
+
+<figure>
+<div class="scroll"><svg class="dg" data-d="journey" role="img" aria-label="Claim lifecycle across provider, clearinghouse and payer, including denial and appeal"></svg></div>
+<figcaption>The provider checks eligibility and authorization, delivers care and bills; the clearinghouse checks format; the payer edits, prices and pays, or denies with reason codes that start an appeal.</figcaption>
+<div class="key"><span><i></i>Where claim-editing rules take effect</span></div>
+</figure>
+
+<h3>Before the service</h3>
+<p>The front desk registers the patient, checks eligibility and benefits electronically (270/271) and, for services on the plan's list, requests prior authorization (278, a portal or fax). A wrong member ID or a missing authorization here is the most common source of avoidable denials weeks later.</p>
+
+<h3>Turning care into a claim</h3>
+<p>After the visit, clinical documentation becomes codes, codes become charge lines, and the billing system assembles an 837. A <strong>claim scrubber</strong> checks it against format rules and known payer edits. The clearinghouse then sends it on and returns acknowledgments:</p>
+<div class="tw scroll"><table class="stack"><thead><tr><th>Acknowledgment</th><th>Means</th></tr></thead><tbody>
+<tr><td>TA1</td><td>The file envelope was readable (or not)</td></tr>
+<tr><td>999</td><td>The file followed X12 syntax rules (or which parts failed)</td></tr>
+<tr><td>277CA</td><td>Each claim was accepted for processing, or rejected with reasons</td></tr>
+</tbody></table></div>
+<p>A claim rejected at this stage is a <strong>rejection</strong>: it never entered adjudication, so the fix is to correct and resubmit. Appeals only apply to adjudicated <strong>denials</strong>.</p>
+
+<h3>Inside the payer</h3>
+<p>The payer assigns its own claim number and runs the claim through intake edits. Most claims in a well-run plan are <strong>auto-adjudicated</strong>, processed with no human touch. Others <strong>pend</strong> for manual review: missing information, a possible duplicate, coordination of benefits questions, high dollar amounts or a request for medical records. Adjudication then answers, for each line:</p>
+<ol>
+<li><strong>Member</strong>: match the member and confirm coverage on the date of service.</li>
+<li><strong>Provider</strong>: match the provider and their network status and contract.</li>
+<li><strong>Benefits</strong>: is the service covered under this plan, and does it need a referral or authorization that is on file?</li>
+<li><strong>Edits</strong>: coding rules, payment policies and medical policies. This is where claim-editing software works.</li>
+<li><strong>Pricing</strong>: the allowed amount from the contract or fee schedule.</li>
+<li><strong>Cost share</strong>: apply deductible, copay, coinsurance and the out-of-pocket cap, and update accumulators.</li>
+<li><strong>Coordination of benefits</strong>: reduce payment if another plan paid first.</li>
+</ol>
+<p>Approved claims are paid in scheduled payment cycles, by electronic funds transfer or check. The provider receives an <strong>835 remittance</strong>; the member receives an explanation of benefits.</p>
+
+<h3>Reading a remittance</h3>
+<div class="claim" role="figure" aria-label="Sample remittance for the three-line claim">
+ <div class="h"><div><small>Payment</small>EFT, trace number 1029384756</div><div><small>Claim status</small>1 (processed as primary)</div><div><small>Payer claim number</small>2026061000123</div></div>
+ <div class="scroll"><table><thead><tr><th>Line</th><th>Code</th><th>Charge</th><th>Allowed</th><th>Adjustments (group, reason, amount)</th><th>Paid</th></tr></thead>
+ <tbody><tr><td>1</td><td>99214-25</td><td>$180.00</td><td>$118.00</td><td>CO-45 $62.00; PR-2 $23.60</td><td>$94.40</td></tr>
+ <tr><td>2</td><td>20610-RT</td><td>$150.00</td><td>$72.00</td><td>CO-45 $78.00; PR-2 $14.40</td><td>$57.60</td></tr>
+ <tr><td>3</td><td>J3301 × 4</td><td>$20.00</td><td>$8.00</td><td>CO-45 $12.00; PR-2 $1.60</td><td>$6.40</td></tr></tbody></table></div>
+</div>
+<p class="sample">Sample remittance, made up for teaching; the member's deductible is already met and coinsurance is 20%.</p>
+<p>Every line must <strong>balance</strong>: charge minus all adjustments equals paid. Line 1: $180.00 − $62.00 − $23.60 = $94.40. In the 835 file this lives in segments you'll meet in specs: <strong>BPR</strong> (the total payment and how it was sent), <strong>TRN</strong> (the trace number that matches the bank deposit), <strong>CLP</strong> (claim-level status and totals), <strong>SVC</strong> (each line), <strong>CAS</strong> (adjustments) and <strong>PLB</strong> (provider-level adjustments, such as recovering an old overpayment from this payment).</p>
+<p>Each adjustment has a <strong>group code</strong> and a <strong>claim adjustment reason code</strong> (CARC), often with a remark code (RARC) that explains more:</p>
+<div class="tw scroll"><table class="stack"><thead><tr><th>Group</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>CO</td><td>Contractual obligation: the provider writes it off and cannot bill the patient</td></tr>
+<tr><td>PR</td><td>Patient responsibility: the member owes it</td></tr>
+<tr><td>OA</td><td>Other adjustment, such as a prior payer's payment</td></tr>
+<tr><td>PI</td><td>Payer-initiated reduction</td></tr>
+</tbody></table></div>
+<div class="tw scroll"><table class="stack"><thead><tr><th>Reason code</th><th>Meaning</th><th>Typical root cause</th></tr></thead><tbody>
+<tr><td>45</td><td>Charge exceeds the fee schedule or contracted amount</td><td>Normal contractual write-off</td></tr>
+<tr><td>1, 2, 3</td><td>Deductible, coinsurance, copay</td><td>Member cost share, not a denial</td></tr>
+<tr><td>16</td><td>Missing information or billing error</td><td>Incomplete claim</td></tr>
+<tr><td>50</td><td>Not medically necessary</td><td>Medical policy criteria not met</td></tr>
+<tr><td>97</td><td>Included in another service's payment</td><td>Bundling edit</td></tr>
+<tr><td>197</td><td>Authorization absent</td><td>Prior auth required but not on file</td></tr>
+<tr><td>18</td><td>Duplicate claim or service</td><td>Resubmission or double billing</td></tr>
+<tr><td>29</td><td>Timely filing limit expired</td><td>Submitted too late</td></tr>
+</tbody></table></div>
+
+<h3>Claims change after payment</h3>
+<p>A provider can send a replacement claim (frequency code 7) or void one (code 8). A payer can reverse and reprocess a claim; on the 835 that appears as a reversal (claim status 22) followed by the corrected claim. Money owed back may be taken from a later payment as a provider-level adjustment.</p>
+
+<h3>Deadlines and disputes</h3>
+<ul>
+<li><strong>Timely filing</strong>: Medicare generally allows 12 months from the date of service; commercial contracts often allow 90 to 180 days.</li>
+<li><strong>Prompt pay</strong>: state laws set deadlines for paying clean claims, with interest when late.</li>
+<li><strong>Medicare appeals</strong> have five levels: redetermination by the MAC, reconsideration by an independent contractor, an administrative law judge hearing, the Medicare Appeals Council, and federal court. The first must be filed within 120 days of the decision.</li>
+<li><strong>Medicare Advantage</strong>: the plan reconsiders first; denials it upholds go automatically to an independent review entity.</li>
+<li><strong>Commercial</strong>: internal appeals, then independent external review for most plans; self-funded plans follow ERISA timelines.</li>
+</ul>
+
+<div class="box ex"><h4>Worked example: balancing the whole remittance</h4>
+<p>Total charges $350.00. Contractual adjustments $62.00 + $78.00 + $12.00 = $152.00. Patient responsibility $23.60 + $14.40 + $1.60 = $39.60. Paid $94.40 + $57.60 + $6.40 = $158.40. Check: $350.00 − $152.00 − $39.60 = $158.40. The provider posts $158.40 against the EFT with the same trace number, writes off $152.00, and bills the patient $39.60.</p></div>
+
+<div class="box warn"><h4>Common mistakes</h4><ul>
+<li>Appealing a rejection. Rejected claims never entered adjudication; fix and resubmit.</li>
+<li>Counting a reversed and reprocessed claim twice. Net the reversal against the original.</li>
+<li>Reading PR amounts as denials. Deductible and coinsurance are member cost share.</li>
+<li>Ignoring provider-level adjustments, so the deposit never matches the sum of claim payments.</li></ul></div>
+
+<div class="box"><h4>Engineer's lens</h4><ul>
+<li>The 835 is the ground truth for what actually happened. Parse it fully, including CAS and PLB, and enforce the balancing rule on load.</li>
+<li>Reason codes are a free labelled dataset for root-cause analysis. Use them before asking clinicians to label anything.</li>
+<li>Model claim versions explicitly (original, replacement, void, reversal) and always compute on the latest effective version.</li></ul></div>
+
+<dl class="terms"><dt>Rejection</dt><dd>A claim returned before adjudication for format or data errors.</dd><dt>Denial</dt><dd>An adjudicated decision not to pay a line or claim.</dd><dt>Auto-adjudication</dt><dd>Processing a claim with no human review.</dd><dt>835</dt><dd>The electronic remittance advice.</dd><dt>CARC / RARC</dt><dd>Reason and remark codes explaining each adjustment.</dd><dt>Timely filing</dt><dd>The deadline for submitting a claim.</dd></dl>
+
+<div class="quiz" data-q="journey"></div>
+</article>
+<article id="coverage" hidden data-t="Coverage">
+<header><div class="kick">Module</div>
+<h2>Coverage is decided in layers, and the right layer depends on who pays</h2>
+<p class="dek">First "is this a benefit at all", then "is it medically necessary for this patient", judged against the criteria that apply to this line of business on the date of service.</p></header>
+
+<figure>
+<div class="scroll"><svg class="dg" data-d="coverage" role="img" aria-label="Coverage decision: benefit check, then line-of-business criteria, then medical necessity"></svg></div>
+<figcaption>Benefit exclusions are checked first; medical necessity is then judged against criteria that depend on the line of business.</figcaption>
+</figure>
+
+<h3>Medicare's layers</h3>
+<ul>
+<li><strong>National Coverage Determinations (NCDs)</strong> are issued by CMS and apply everywhere.</li>
+<li><strong>Local Coverage Determinations (LCDs)</strong> are written by each MAC for its jurisdiction, where there is no NCD or to add detail. They may not conflict with an NCD.</li>
+<li><strong>Billing and coding articles (LCAs)</strong> sit beside LCDs and carry the coding detail: which CPT/HCPCS codes, and which ICD-10 codes support medical necessity.</li>
+<li>For DME, the four DME MACs publish their LCDs jointly, so the criteria are usually the same nationwide.</li>
+</ul>
+
+<h3>Medicare Advantage since 2024</h3>
+<p>CMS's 2024 rule (CMS-4201-F) requires MA plans to follow traditional Medicare's coverage criteria in statutes, regulations, NCDs and LCDs. A plan may use its own <em>internal</em> criteria only where Medicare's criteria are not fully established, and those criteria must rest on widely used guidelines or clinical literature and be publicly accessible. CMS's guidance adds that because published criteria are fixed, AI cannot be used to shift them over time.</p>
+
+<h3>Commercial and Medicaid plans</h3>
+<p>Each plan publishes its own medical policies (names vary: medical policy, clinical policy bulletin, coverage policy). Many also license criteria sets such as InterQual or MCG. Medicaid managed care plans follow state rules on top.</p>
+
+<h3>Anatomy of a medical policy</h3>
+<div class="chips"><b>Policy ID, title</b><i>→</i><b>Effective date</b><i>→</i><b>Medically necessary when…</b><i>→</i><b>Not covered or investigational</b><i>→</i><b>Code lists</b><i>→</i><b>Rationale, references</b><i>→</i><b>Revision history</b></div>
+<p>That structure is close to an extraction schema already. The hard parts are criteria written as nested prose ("two of the following, unless…"), and references to other policies.</p>
+
+<div class="box"><h4>Engineer's lens</h4><ul>
+<li>Effective dating is the hardest correctness problem here. A claim is judged by the policy in force on its date of service, not today's. Store when a version was effective and when you detected it, separately.</li>
+<li>Policies cite other policies, and MA policies cite LCDs. Model those references as links rather than copying text, or one change will need to be found in five places.</li>
+<li>Reviewer edit rate per policy type is your cheapest quality metric. Track it before arguing about model choice.</li></ul></div>
+
+<div class="quiz" data-q="coverage"></div>
+<div class="src">Sources: <ul>
+<li><a href="https://www.aamc.org/media/74896/download?attachment">CMS FAQs on MA coverage criteria (CMS-4201-F), via AAMC</a></li>
+<li><a href="https://www.cms.gov/cms-guide-medical-technology-companies-and-other-interested-parties/coverage/medicare-coverage-items-and-services">CMS: Medicare coverage of items and services</a></li></ul></div>
+</article>
+<article id="rules" hidden data-t="Payment rules">
+<header><div class="kick">Module</div>
+<h2>Medical policy says whether to pay; payment policy says how it may be billed; the fee schedule says how much</h2>
+<p class="dek">Three different documents, often confused in client conversations. Keep them apart and most requirements become clearer.</p></header>
+
+<div class="cols">
+ <div><h4>Medical policy</h4><p><strong>Should we pay?</strong> Clinical criteria for medical necessity.</p><p>Example: knee injection covered after a failed trial of other treatment.</p></div>
+ <div><h4>Payment policy</h4><p><strong>Was it billed right?</strong> Coding and billing rules, also called reimbursement policy.</p><p>Example: visit on the same day as a minor procedure is included unless modifier 25 applies.</p></div>
+ <div><h4>Fee schedule, contract</h4><p><strong>How much?</strong> Allowed amount per code, with reductions.</p><p>Example: in-network rate is 110% of the Medicare rate.</p></div>
+</div>
+
+<h3>NCCI: the coding edits everyone copies</h3>
+<p>CMS's National Correct Coding Initiative has three kinds of edits, updated quarterly and used by Medicare and Medicaid. Many commercial plans adopt them, but CMS does not control how private payers apply them.</p>
+<ul>
+<li><strong>Procedure-to-procedure (PTP)</strong>: pairs of codes that should not be billed together by the same provider for the same patient on the same date. Some pairs can be bypassed with a modifier such as 59 or XS when the services were truly separate.</li>
+<li><strong>Medically unlikely edits (MUE)</strong>: the most units of a code that would normally be correct per patient per day.</li>
+<li><strong>Add-on code edits</strong>: add-on codes paid only with their primary code.</li>
+</ul>
+
+<h3>Payment policy rules you will meet constantly</h3>
+<ul>
+<li><strong>Global surgery</strong>: a procedure's payment includes related visits for 0, 10 or 90 days.</li>
+<li><strong>Multiple procedure reduction</strong>: in one session the highest-valued procedure is paid in full, and further ones at a reduced rate (50% under the Medicare physician fee schedule).</li>
+<li><strong>Bilateral, assistant surgeon, co-surgeon</strong> rules, each with its own percentage.</li>
+<li><strong>Frequency limits</strong>: once per year, two per lifetime, and so on.</li>
+<li><strong>Site of service</strong>: different rate, or not allowed, in a particular setting.</li>
+</ul>
+
+<h3>How a price is built</h3>
+<p>Medicare's physician fee schedule prices each code from relative value units (RVUs) adjusted for local costs:</p>
+<p class="formula">Allowed = (work RVU × work GPCI + practice-expense RVU × PE GPCI + malpractice RVU × MP GPCI) × conversion factor</p>
+<p>Hospitals are paid differently: inpatient stays by diagnosis-related group (MS-DRG), outpatient services by ambulatory payment classification (APC), and DME from its own fee schedule. Commercial contracts are often written as a percentage of Medicare, or as the plan's own fee schedule, case rates or per diems. Keep three numbers apart: <strong>billed</strong> (the provider's charge, mostly irrelevant), <strong>allowed</strong> (what the contract says the service is worth) and <strong>paid</strong> (allowed minus the member's share).</p>
+
+<div class="box"><h4>Engineer's lens</h4><ul>
+<li>Payment policies read like code: if these codes on the same date, deny that one unless this modifier. That makes them the best candidates for structured condition-and-action output.</li>
+<li>Never let "allowed" and "paid" share a column name. Mixing them is the classic analytics bug in this domain.</li></ul></div>
+
+<div class="quiz" data-q="rules"></div>
+<div class="src">Sources: <ul>
+<li><a href="https://www.cms.gov/ncci-medicare">CMS: NCCI for Medicare</a></li>
+<li><a href="https://cms.gov/medicare-medicaid-coordination/national-correct-coding-initiative-ncci/ncci-medicare/medicare-ncci-faq-library">CMS: Medicare NCCI FAQ library</a></li></ul></div>
+</article>
+<article id="pricing" hidden>
+<header><div class="kick">Lesson</div>
+<h2>Medicare has a different pricing system for each kind of claim, and commercial contracts copy them</h2>
+<p class="dek">To rebuild an expected payment you must know which pricer applies. Professional claims are priced per line; hospital stays are priced per case.</p></header>
+
+<figure>
+<div class="scroll"><svg class="dg" data-d="paysys" role="img" aria-label="Which Medicare payment system prices a claim, by claim type and setting"></svg></div>
+<figcaption>The claim form and setting decide the pricing system: physician fee schedule, inpatient DRGs, outpatient APCs, case-mix systems or supplier fee schedules.</figcaption>
+</figure>
+
+<h3>Physician fee schedule (professional claims)</h3>
+<p>Each code has relative value units for work, practice expense and malpractice, adjusted for location and multiplied by a conversion factor. For 2026 there are two conversion factors for the first time: $33.5675 for clinicians who qualify through advanced alternative payment models and $33.4009 for everyone else. CMS also applied a −2.5% "efficiency adjustment" to work values of many non-time-based services. The practice expense value is lower when the service is done in a facility, because the facility bills its own costs separately.</p>
+
+<h3>Inpatient stays: MS-DRGs</h3>
+<p class="formula">Payment ≈ hospital base rate (adjusted by local wage index) × MS-DRG relative weight + add-ons (teaching, low-income share, outliers)</p>
+<p>A grouper assigns one MS-DRG per stay from the principal diagnosis, procedures, secondary diagnoses that count as complications (CC or MCC), age and discharge status. The same heart attack pays more "with MCC" than "without CC/MCC", which is why secondary diagnoses are the most audited part of hospital claims. Transfers to another hospital or to post-acute care can cut the payment.</p>
+
+<h3>Hospital outpatient: APCs</h3>
+<p>Each outpatient service maps to an ambulatory payment classification with a weight multiplied by a conversion factor; a status indicator says whether it is paid separately, packaged into another service or part of a comprehensive APC. CMS raised outpatient rates by 2.6% for 2026. It also began phasing out the inpatient-only list over three years, starting with 285 procedures in 2026, and cut payment for drug administration in grandfathered off-campus departments to a site-neutral 40% of the outpatient rate.</p>
+
+<h3>Inpatient or outpatient? The two-midnight rule</h3>
+<p>Medicare generally treats an admission as appropriate inpatient care when the doctor expects the patient to need hospital care spanning at least two midnights; shorter stays are usually outpatient or observation. Medicare Advantage plans must follow this benchmark since 2024. Short-stay inpatient claims are a classic audit target.</p>
+
+<h3>Commercial pricing</h3>
+<p>Commercial contracts often pay a percentage of Medicare, their own fee schedule, per-diem rates, case rates, or a percentage of billed charges, with carve-outs (implants, high-cost drugs) and stop-loss terms for very expensive stays. The Medicare systems above are the vocabulary everyone negotiates in.</p>
+
+<div class="box"><h4>Engineer's lens</h4><ul>
+<li>Pricing rules change every January (physician and outpatient) and October (inpatient), with quarterly corrections. Version every pricing input by effective date.</li>
+<li>CMS publishes its DRG grouper and pricing logic; commercial groupers also exist. Reuse them rather than re-implementing grouping logic.</li>
+<li>When a number looks wrong, check facility versus non-facility rates and the conversion factor year first.</li></ul></div>
+<div class="quiz" data-q="pricing"></div>
+<div class="src">Sources: <ul>
+<li><a href="https://www.hklaw.com/en/insights/publications/2025/11/cms-releases-cy-2026-medicare-physician-fee-schedule-final-rule">Holland &amp; Knight: CY 2026 physician fee schedule final rule</a></li>
+<li><a href="https://www.cms.gov/files/document/mm14315-medicare-physician-fee-schedule-final-rule-summary-cy-2026.pdf">CMS MLN: CY 2026 physician fee schedule summary</a></li>
+<li><a href="https://www.healthcaredive.com/news/Site-neutral-pay-340B-clawback-to-offset-new-26-OPPS-boost/883684/">Healthcare Dive: CY 2026 outpatient final rule</a></li>
+<li><a href="https://www.aha.org/news/headline/2025-11-21-cms-issues-cy-2026-opps-final-rule">AHA: CY 2026 OPPS final rule</a></li></ul></div>
+</article>
+<article id="codingdeep" hidden>
+<header><div class="kick">Lesson</div>
+<h2>Coding rules, not clinical facts, decide most line-level payments</h2>
+<p class="dek">Visit levels, modifiers and diagnosis conventions are where most coding edits, audits and disputes happen. Learn them at the level a coder would.</p></header>
+
+<h3>Office visit levels</h3>
+<p>Since 2021, office and outpatient visits (99202 to 99215) are leveled by either <strong>medical decision making</strong> or <strong>total clinician time on the date</strong>; since 2023 the same approach covers most other visit settings. Medical decision making has three parts, and two of three must meet the level:</p>
+<div class="chips"><b>Problems addressed</b><i>+</i><b>Data reviewed and analyzed</b><i>+</i><b>Risk of management</b><i>→</i><b>Level: straightforward, low, moderate, high</b></div>
+<p>Visit levels are a constant audit target because the step from 99214 to 99215 is worth real money across millions of visits.</p>
+
+<h3>Modifiers worth knowing by heart</h3>
+<div class="tw scroll"><table class="stack"><thead><tr><th>Modifier</th><th>Meaning</th><th>Why payers watch it</th></tr></thead><tbody>
+<tr><td>25</td><td>Significant, separately identifiable visit on the day of a procedure</td><td>Unlocks payment for a visit that would otherwise be bundled</td></tr>
+<tr><td>59, XE, XS, XP, XU</td><td>Distinct procedural service (separate encounter, site, practitioner, or unusual)</td><td>Bypasses NCCI pair edits; the most overused modifier</td></tr>
+<tr><td>26 / TC</td><td>Professional or technical component only</td><td>Both billed in full by one provider is a duplicate</td></tr>
+<tr><td>50, LT, RT</td><td>Bilateral, left, right</td><td>Drives 150% bilateral pricing; laterality checks</td></tr>
+<tr><td>51</td><td>Multiple procedures</td><td>Triggers multiple-procedure reduction</td></tr>
+<tr><td>24, 57, 58, 78, 79</td><td>Services during a surgical global period</td><td>Decide whether a post-op service is payable</td></tr>
+<tr><td>GA, GZ, GY</td><td>Medicare waiver (ABN) on file, no waiver, statutorily excluded</td><td>Decide whether the patient can be billed</td></tr>
+<tr><td>JW, JZ</td><td>Drug wasted, or none wasted</td><td>Drug unit audits</td></tr>
+</tbody></table></div>
+
+<h3>ICD-10-CM conventions</h3>
+<ul>
+<li><strong>Excludes1</strong>: the two conditions are never coded together. <strong>Excludes2</strong>: not part of this condition, but both may be coded.</li>
+<li><strong>Code first / use additional code</strong>: required sequencing between related codes.</li>
+<li><strong>Seventh characters</strong> for injuries: A initial encounter, D subsequent, S sequela.</li>
+<li><strong>Specificity and laterality</strong>: unspecified codes are often denied when a specific one exists.</li>
+<li><strong>Present on admission</strong> indicators on hospital claims decide whether hospital-acquired conditions raise payment.</li>
+</ul>
+
+<h3>CPT details that trip up extraction</h3>
+<p>CPT has Category I (services), Category II (quality tracking, no payment) and Category III (emerging technology). <strong>Add-on codes</strong> (marked with +) are only paid with a primary code. <strong>Unlisted codes</strong> (such as 64999) have no fixed price and need records and manual pricing, so payers scrutinize them.</p>
+
+<div class="box"><h4>Engineer's lens</h4><ul>
+<li><strong>Licensing:</strong> CPT codes and descriptors are owned by the AMA and need a license to ship in a product; ICD-10-CM and HCPCS Level II are public. Check this before displaying CPT descriptors in any UI.</li>
+<li>Code relationships (excludes, add-on primaries, global days) are published as tables. Load them as data; don't ask a model to remember them.</li></ul></div>
+<div class="quiz" data-q="codingdeep"></div>
+</article>
+<article id="institutional" hidden>
+<header><div class="kick">Lesson</div>
+<h2>Hospital claims are priced per stay, carry their own codes, and break line-level thinking</h2>
+<p class="dek">The UB-04 (837I) world has bill types, revenue codes, condition and occurrence codes, discharge status and present-on-admission flags. Each one can change payment.</p></header>
+
+<div class="claim" role="figure" aria-label="Sample inpatient hospital claim">
+ <div class="h">
+  <div><small>Type of bill</small>0111 (inpatient, admit to discharge)</div>
+  <div><small>Stay</small>03/02 to 03/05/2026, 3 days</div>
+  <div><small>Admission type</small>1 emergency</div>
+  <div><small>Discharge status</small>01 home</div>
+  <div><small>Principal diagnosis</small>I21.4 heart attack (NSTEMI), POA Y</div>
+  <div><small>Secondary diagnosis</small>N17.9 acute kidney injury, POA Y (a CC)</div>
+  <div><small>Grouped to</small>MS-DRG 281: heart attack, discharged alive, with CC</div>
+ </div>
+ <div class="scroll"><table><thead><tr><th>Revenue code</th><th>Description</th><th>HCPCS</th><th>Units</th><th>Charge</th></tr></thead>
+ <tbody><tr><td>0120</td><td>Room and board, semi-private</td><td></td><td>3</td><td>$9,600</td></tr>
+ <tr><td>0250</td><td>Pharmacy</td><td></td><td>14</td><td>$2,100</td></tr>
+ <tr><td>0300</td><td>Laboratory</td><td></td><td>22</td><td>$3,400</td></tr>
+ <tr><td>0450</td><td>Emergency room</td><td></td><td>1</td><td>$4,200</td></tr>
+ <tr><td>0481</td><td>Cardiac catheterization lab</td><td></td><td>1</td><td>$18,500</td></tr></tbody></table></div>
+</div>
+<p class="sample">Sample claim, made up for teaching. Total charges of $37,800 don't drive payment; the DRG does.</p>
+
+<h3>Fields that change payment</h3>
+<ul>
+<li><strong>Type of bill</strong> (four characters): facility type, care type and frequency. 011x is hospital inpatient, 013x hospital outpatient, 021x skilled nursing; the last character says original, replacement or void.</li>
+<li><strong>Revenue codes</strong> group charges by department. Outpatient lines also carry CPT/HCPCS codes; inpatient lines often don't.</li>
+<li><strong>Condition, occurrence and value codes</strong> carry facts such as accident dates or other insurance amounts.</li>
+<li><strong>Discharge status</strong>: 02 (transfer to another acute hospital) can trigger a reduced transfer payment.</li>
+<li><strong>Present-on-admission</strong> flags: a complication not present on admission may not raise the DRG.</li>
+</ul>
+
+<h3>The chargemaster and the payment window</h3>
+<p>Hospitals price every item from a <strong>chargemaster</strong> (charge description master) that maps items to revenue codes and CPT/HCPCS codes. Charges are list prices, far above what any payer pays. Medicare also bundles most outpatient services given in the three days before an inpatient admission into the inpatient claim, a common duplicate-payment source when both are paid.</p>
+
+<div class="box"><h4>Engineer's lens</h4><ul>
+<li>Design the claim schema with the form type (professional or institutional) as a first-class field; the same column means different things on each.</li>
+<li>The three-day window and transfer rules are cross-claim checks. They need claims history, not just the claim in hand.</li></ul></div>
+<div class="quiz" data-q="institutional"></div>
+</article>
+<article id="auth" hidden data-t="Prior auth">
+<header><div class="kick">Module</div>
+<h2>Prior authorization moves the coverage decision before the service, and 2026 rules put it on a clock</h2>
+<p class="dek">Plans use it to control cost; providers experience it as delay. New federal deadlines and APIs make machine-readable authorization rules more valuable.</p></header>
+
+<figure>
+<div class="scroll"><svg class="dg" data-d="pa" role="img" aria-label="Prior authorization flow: request, review, approve, pend or deny, then peer-to-peer and appeal"></svg></div>
+<figcaption>A request is reviewed against criteria and approved, pended for more records, or denied with a specific reason that the provider can dispute.</figcaption>
+</figure>
+
+<h3>Utilization management in three timings</h3>
+<ul>
+<li><strong>Prospective</strong>: prior authorization, before the service.</li>
+<li><strong>Concurrent</strong>: during an inpatient stay, to approve continued days.</li>
+<li><strong>Retrospective</strong>: after the service, often at claim time.</li>
+</ul>
+<p>Some states now exempt providers with high approval rates ("gold-carding"), and plans routinely revise which codes need authorization.</p>
+
+<h3>What changed in 2026</h3>
+<p>CMS's Interoperability and Prior Authorization rule (CMS-0057-F) applies to Medicare Advantage plans, state Medicaid and CHIP programs and their managed care plans, and, for most API provisions, marketplace plans on the federal exchange. It does not cover drugs.</p>
+<ul>
+<li><strong>From January 1, 2026</strong>: decisions within 72 hours for urgent requests and 7 calendar days for standard ones (MA, Medicaid, CHIP); a specific reason for every denial; and public annual metrics on approvals, denials and turnaround.</li>
+<li><strong>From January 1, 2027</strong>: a FHIR-based Prior Authorization API, plus Provider Access and Payer-to-Payer APIs, and authorization data in the Patient Access API.</li>
+</ul>
+<p>Traditional Medicare is also testing more authorization. The WISeR model, running from January 2026 to the end of 2031 in Arizona, New Jersey, Ohio, Oklahoma, Texas and Washington, uses technology companies to review selected services; providers choose prior authorization or pre-payment medical review. A separate rule proposing standards for drug prior authorization was published in April 2026.</p>
+
+<div class="box"><h4>Engineer's lens</h4><ul>
+<li>A yes/no flag loses conditions: authorization may be needed only in some settings, for some lines of business, or above a unit threshold. Model the requirement as a rule with conditions, even if the first version only fills in a yes or no.</li>
+<li>The 2027 API rests on HL7 Da Vinci guides (Coverage Requirements Discovery, Documentation Templates and Rules, Prior Authorization Support). Structured, versioned authorization rules are what those need, which is a natural future pitch.</li>
+<li>With public turnaround and denial metrics, plans now care about explainable decisions as much as savings.</li></ul></div>
+
+<div class="quiz" data-q="auth"></div>
+<div class="src">Sources: <ul>
+<li><a href="https://www.cms.gov/newsroom/fact-sheets/cms-interoperability-and-prior-authorization-final-rule-cms-0057-f">CMS fact sheet: CMS-0057-F</a></li>
+<li><a href="https://www.cms.gov/prior-authorization-api">CMS: Prior Authorization API</a></li>
+<li><a href="https://www.cms.gov/files/document/electronic-prior-authorization-industry-commitments-finalized-proposed-rulemaking.pdf">CMS: electronic prior authorization rules and commitments</a></li>
+<li><a href="https://www.cms.gov/priorities/innovation/files/document/wiser-model-frequently-asked-questions">CMS: WISeR model FAQs</a></li></ul></div>
+</article>
+<article id="drugs" hidden data-t="Drugs">
+<header><div class="kick">Module</div>
+<h2>Clinic-given drugs are billed in code units, and the label decides what the units should be</h2>
+<p class="dek">Drug policies combine the FDA label, compendia for off-label use, and unit arithmetic. Small extraction errors in dosing become real payment errors.</p></header>
+
+<figure>
+<div class="scroll"><svg class="dg" data-d="drug" role="img" aria-label="From FDA label dose to HCPCS units, and from label and compendia to payer drug policy and claim edits"></svg></div>
+<figcaption>The label's dose becomes billed units through the HCPCS billing unit; the label and compendia feed the plan's drug policy, which drives indication and unit edits.</figcaption>
+<div class="key"><span><i></i>Sources that drug policies are built from</span></div>
+</figure>
+<p class="sample">Worked example with made-up patient values; J1745 is infliximab, billed per 10 mg.</p>
+
+<h3>Two benefits</h3>
+<p>Drugs a patient picks up at a pharmacy are paid under the <strong>pharmacy benefit</strong> (Part D or a pharmacy benefit manager), identified by NDC. Drugs given in a clinic or hospital, such as infusions and injections, are usually paid under the <strong>medical benefit</strong> on a medical claim with a HCPCS code, often a J-code. Your drug work is on the medical side.</p>
+
+<h3>Where the rules come from</h3>
+<ul>
+<li><strong>FDA label</strong> (prescribing information): Indications and Usage, Dosage and Administration (weight-based doses, loading and maintenance phases, intervals), dosage forms, contraindications. Labels are revised as indications are added.</li>
+<li><strong>Compendia</strong>, such as the NCCN Drugs and Biologics Compendium, support off-label uses, especially in cancer, with evidence categories (1, 2A, 2B, 3). Medicare recognizes compendia for off-label anticancer use.</li>
+<li><strong>Payer drug policies</strong> list covered indications, required diagnosis codes, maximum doses and units, frequency, step therapy and site of care.</li>
+</ul>
+
+<h3>Units and waste</h3>
+<p>Billed units = dose given ÷ the code's billing unit, rounded by the payer's rules. Many payers also require the NDC on the claim. Medicare uses modifier JW to bill discarded drug from a single-dose container, and JZ to attest that none was discarded.</p>
+
+<div class="box"><h4>Engineer's lens</h4><ul>
+<li>Dose regimens are structured data disguised as prose. Define a schema (amount, unit, per-kg flag, route, interval, phase, maximum) and check extracted values with arithmetic.</li>
+<li>Biosimilars share a molecule but have different HCPCS codes. Mapping NDC to HCPCS is a crosswalk problem; CMS publishes a quarterly crosswalk with its average sales price files.</li>
+<li>Version every label by its DailyMed set ID and version so a revision maps to a diff, not a new document.</li></ul></div>
+
+<div class="quiz" data-q="drugs"></div>
+</article>
+<article id="integrity" hidden data-t="Payment integrity">
+<header><div class="kick">Module</div>
+<h2>Billions are paid wrongly every year; the industry's shift is to catch it before the money leaves</h2>
+<p class="dek">Payment integrity is the business of paying claims correctly. Understand what counts as improper, where it is caught, and why precision matters more before payment than after.</p></header>
+
+<h3>The size of the problem</h3>
+<div class="bars" id="ipbars"></div>
+<p class="sample">CMS estimates for fiscal year 2025. "Improper" includes payments lacking documentation, not only fraud.</p>
+<p>The leading causes of Medicare fee-for-service overpayments remain insufficient documentation and medical necessity errors. Improper payments also include underpayments, duplicate payments and payments for ineligible services.</p>
+
+<h3>Error, waste, abuse, fraud</h3>
+<p>These sit on a spectrum of intent. Errors and waste are mistakes or inefficiency; abuse is practice inconsistent with sound standards; fraud is knowing deception. Most of what software catches is error, and treating it as fraud is a fast way to damage provider relationships.</p>
+
+<figure>
+<div class="scroll"><svg class="dg" data-d="pi" role="img" aria-label="Payment integrity continuum from pre-pay edits and review to post-pay data mining and recovery"></svg></div>
+<figcaption>Pre-pay checks stop errors before payment; post-pay work finds them later and recovers only part.</figcaption>
+<div class="key"><span><i></i>Where claim-editing vendors work</span></div>
+</figure>
+
+<h3>How the business works</h3>
+<ul>
+<li>Vendors are often paid on savings found, which rewards finding money and can increase provider friction ("abrasion").</li>
+<li>Every edit must be defensible: a denial needs a policy citation the provider can read. That is why explainability, not just accuracy, sells.</li>
+<li>Vendors position across the continuum. Lyric, for example, focuses on pre-pay editing, bought ClaimShark in 2025 to extend before and after payment, and in 2026 has been pitching coordination of decisions across rules, workflows and partner products.</li>
+</ul>
+
+<div class="box"><h4>Engineer's lens</h4><ul>
+<li>Pre-pay needs precision above all: a wrong edit hits a provider, triggers appeals and costs trust. Post-pay can tolerate more recall because humans review findings.</li>
+<li>Define success metrics per stage: "found" and "confirmed after review" for post-pay analytics; reviewer acceptance for rule content. Overturn rate after disputes is the honest long-run metric.</li>
+<li>Ask every client what they count as savings, and when. It drives what they will pay for.</li></ul></div>
+
+<div class="quiz" data-q="integrity"></div>
+<div class="src">Sources: <ul>
+<li><a href="https://cms.gov/newsroom/fact-sheets/fiscal-year-2025-improper-payments-fact-sheet">CMS: FY 2025 improper payments fact sheet</a></li>
+<li><a href="https://www.medpac.gov/document/chapter-3-medicare-payment-operations-and-their-role-in-identifying-improper-payments-june-2026-report/">MedPAC June 2026, chapter 3</a></li>
+<li><a href="https://www.healthcareittoday.com/2025/05/23/lyric-acquires-claimshark-to-expand-platform-value-and-power-next-gen-ai-applications/">Lyric acquires ClaimShark (May 2025)</a></li></ul></div>
+</article>
+<article id="editing" hidden>
+<header><div class="kick">Lesson</div>
+<h2>A pre-pay editing engine is a library of versioned rules, and the rules have a life cycle like software</h2>
+<p class="dek">This is the core product of pre-pay payment integrity vendors. Understanding how edit content is made, tested, switched on and retired tells you where policy data, engineering and clinical review each add value.</p></header>
+
+<h3>What the engine does</h3>
+<p>The engine sits inside or beside the plan's core claims system, after intake and before pricing. For each claim line it returns a recommendation: pass, deny, replace the code, reduce the payment, or pend for human review, with an explanation and the policy behind it. The plan's system turns that into adjustments and reason codes on the remittance.</p>
+
+<div class="tw scroll"><table class="stack"><thead><tr><th>Edit family</th><th>Example</th><th>Built from</th></tr></thead><tbody>
+<tr><td>Coding</td><td>Pair billed together without modifier; units above the daily maximum</td><td>NCCI, CPT guidance</td></tr>
+<tr><td>Payment policy</td><td>Visit inside a 90-day global period; second procedure at full rate</td><td>CMS and payer reimbursement policies</td></tr>
+<tr><td>Clinical</td><td>Diagnosis doesn't support the procedure; age or sex mismatch; drug dose above label</td><td>Medical policies, LCDs, drug labels, compendia</td></tr>
+<tr><td>Frequency</td><td>Screening repeated sooner than allowed</td><td>Medical and payment policies</td></tr>
+<tr><td>Administrative</td><td>Duplicate line; code invalid on the date of service</td><td>Code sets, claims history</td></tr>
+</tbody></table></div>
+
+<h3>The content life cycle</h3>
+<figure>
+<div class="scroll"><svg class="dg" data-d="lifecycle" role="img" aria-label="Edit content life cycle from monitoring sources to retiring rules"></svg></div>
+<figcaption>Sources are monitored and interpreted, rules are specified, configured and tested, providers are notified, rules go live on an effective date, and results feed updates.</figcaption>
+<div class="key"><span><i></i>Turning policy into structured criteria</span></div>
+</figure>
+<ul>
+<li><strong>Configuration per client</strong>: each plan chooses which edits to switch on, by line of business, state and provider group, with exemptions (for example for gold-carded providers).</li>
+<li><strong>Shadow mode</strong>: a new edit often runs "informational only" on live or historical claims first, to estimate hits, savings and false positives before it denies anything.</li>
+<li><strong>Provider notice</strong>: plans usually announce new payment policies to providers ahead of the effective date; contracts and some state laws require it.</li>
+<li><strong>Measuring</strong>: hit rate, dollars saved, appeal and overturn rate, and provider inquiries per edit. An edit with high savings and high overturns is a liability.</li>
+</ul>
+
+<div class="box"><h4>Engineer's lens</h4><ul>
+<li>Treat rule content like code: version control, review, tests, effective dating, rollback, change log.</li>
+<li>Rules conflict. Two edits can fire on one line; the engine needs a precedence order, and authors need to see conflicts before go-live.</li>
+<li>The overturn rate is the honest false-positive measure. Ask for appeal outcomes in every engagement.</li></ul></div>
+<div class="quiz" data-q="editing"></div>
+<div class="src">Sources: <ul><li><a href="https://www.businesswire.com/news/home/20230423005068/en">ClaimsXten becomes Lyric (Business Wire)</a></li></ul></div>
+</article>
+<article id="postpay" hidden>
+<header><div class="kick">Lesson</div>
+<h2>After payment, plans and government contractors find errors in data and in medical records, then claw money back</h2>
+<p class="dek">Post-pay work is slower and more abrasive than pre-pay editing, but it finds what rules can't see, and its findings should become tomorrow's pre-pay rules.</p></header>
+
+<figure>
+<div class="scroll"><svg class="dg" data-d="audit" role="img" aria-label="Post-payment audit flow from selecting claims to recovery and fixing upstream"></svg></div>
+<figcaption>Claims are selected by analytics, records are requested and reviewed, findings are sent to the provider, and money is recovered by refund or offset; the lesson should go back into pre-pay rules.</figcaption>
+</figure>
+
+<h3>Kinds of post-pay review</h3>
+<ul>
+<li><strong>Data mining</strong>: automated checks over paid claims for duplicates, retroactive eligibility terminations, pricing errors, missed bundling. Needs no records.</li>
+<li><strong>Coordination of benefits</strong>: another plan should have paid first.</li>
+<li><strong>Subrogation</strong>: a third party (often auto insurance) is liable for an injury.</li>
+<li><strong>Complex clinical review</strong> with medical records: DRG validation (were the coded complications supported?), clinical validation (did the patient really meet sepsis criteria?), short inpatient stays, readmissions, itemized bill review on high-dollar stays.</li>
+<li><strong>Credit balance audits</strong>: money sitting unrefunded on provider accounts.</li>
+</ul>
+
+<h3>The government's version</h3>
+<p>For traditional Medicare, Recovery Audit Contractors are paid a share of what they recover; Unified Program Integrity Contractors investigate fraud; MACs run targeted "probe and educate" reviews; and the CERT program samples claims to measure the improper payment rate. For Medicare Advantage, CMS audits the diagnoses behind plans' risk scores (risk adjustment data validation).</p>
+
+<h3>Rules of the game</h3>
+<ul>
+<li>Provider contracts set a <strong>lookback window</strong> (often one to two years) and the dispute process; many states also limit retroactive recoupment.</li>
+<li>Money comes back by refund or by <strong>offset</strong>: reducing future payments to the same provider.</li>
+<li>Vendors are often paid on contingency, a share of the recovered amount.</li>
+<li>Medicare Advantage plans take back money from hospitals far more often than traditional Medicare does, which is a major source of friction.</li>
+</ul>
+
+<div class="box"><h4>Engineer's lens</h4><ul>
+<li>Measure recovered dollars, not identified dollars. Identified-but-never-recovered numbers erode client trust.</li>
+<li>Every records request costs the provider time. Precision in selection is both cheaper and kinder.</li>
+<li>Build the loop to pre-pay into the product, or the same errors will be found and recovered every year.</li></ul></div>
+<div class="quiz" data-q="postpay"></div>
+<div class="src">Sources: <ul><li><a href="https://www.healthcarefinancenews.com/news/lower-denials-do-not-lead-improved-cash-performance-hospitals">Healthcare Finance News: Kodiak denial and takeback data</a></li></ul></div>
+</article>
+<article id="fwa" hidden>
+<header><div class="kick">Lesson</div>
+<h2>Fraud is a small, specialized slice of payment integrity with its own laws, teams and standard of proof</h2>
+<p class="dek">Most wrong payments are errors. Knowing the line between error and fraud protects your product, its users and the providers on the other side.</p></header>
+
+<style>.spec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;max-width:820px;margin:16px 0}.spec div{padding:12px;background:var(--panel);font-size:14.5px}.spec b{display:block;font-size:16px}.spec div:last-child{background:var(--redbg)}@media(max-width:600px){.spec{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}</style>
+<div class="spec"><div><b>Error</b>Wrong code by mistake</div><div><b>Waste</b>Unnecessary tests or overuse</div><div><b>Abuse</b>Practices that don't fit sound standards, such as routine upcoding</div><div><b>Fraud</b>Knowing deception for payment</div></div>
+<p>Intent rises from left to right. Software sees patterns; only investigators and courts establish intent.</p>
+
+<h3>Common schemes</h3>
+<div class="tw scroll"><table class="stack"><thead><tr><th>Scheme</th><th>What it looks like in data</th></tr></thead><tbody>
+<tr><td>Upcoding</td><td>A provider bills top visit levels far more often than peers</td></tr>
+<tr><td>Unbundling</td><td>Components billed separately instead of the combined code</td></tr>
+<tr><td>Phantom billing</td><td>Services for patients who weren't seen, sometimes after death</td></tr>
+<tr><td>Impossible days</td><td>More hours of timed services than fit in a day</td></tr>
+<tr><td>Kickbacks</td><td>Referral patterns concentrated on one lab, supplier or facility</td></tr>
+<tr><td>Medical identity theft</td><td>One member ID used in distant places on the same day</td></tr>
+<tr><td>Telemarketing schemes</td><td>Sudden spikes in braces or genetic tests ordered by doctors who never saw the patient</td></tr>
+</tbody></table></div>
+
+<h3>The laws</h3>
+<ul>
+<li><strong>False Claims Act</strong>: civil liability, up to triple damages, for knowingly false claims to government programs. Whistleblowers can file "qui tam" suits and share in recoveries.</li>
+<li><strong>Anti-Kickback Statute</strong>: a crime to pay or receive anything of value for referrals of federal program business.</li>
+<li><strong>Stark Law</strong>: bans physician referrals for certain services to entities the physician has a financial relationship with, unless an exception applies; liability doesn't depend on intent.</li>
+<li><strong>Exclusion</strong>: federal programs may not pay providers on the OIG exclusion list, so plans screen against it.</li>
+</ul>
+
+<h3>Who does the work</h3>
+<p>Plans run special investigations units that take tips, review analytics leads, put suspect providers on pre-pay review, and refer cases to law enforcement. Analytics compare providers with peers, look for networks of linked entities and flag anomalies, always followed by human review.</p>
+
+<div class="box"><h4>Engineer's lens</h4><ul>
+<li>Language is a legal risk. Reviewers and UI copy should describe findings, not intent.</li>
+<li>Every flag needs an explanation a human can check; opaque scores don't survive an investigation or a court.</li></ul></div>
+<div class="quiz" data-q="fwa"></div>
+</article>
+<article id="rcm" hidden>
+<header><div class="kick">Lesson</div>
+<h2>Providers run a revenue cycle: a factory that turns each visit into cash, with a dozen chances to lose it</h2>
+<p class="dek">Hospitals and practices split the work into front end, middle and back end. Each stage has its own team, systems and typical denials.</p></header>
+
+<figure>
+<div class="scroll"><svg class="dg" data-d="rcm" role="img" aria-label="Provider revenue cycle across front end, middle and back end"></svg></div>
+<figcaption>Front end gets the patient and coverage right; the middle turns care into codes and charges; the back end gets the claim paid, posts the money and works denials.</figcaption>
+</figure>
+
+<h3>Teams and systems</h3>
+<ul>
+<li><strong>Patient access</strong>: scheduling, registration, insurance verification, authorizations, estimates.</li>
+<li><strong>Health information management and coding</strong>, plus <strong>clinical documentation improvement (CDI)</strong> specialists.</li>
+<li><strong>Patient financial services</strong> (the business office): billing, follow-up, denials, payment posting, patient statements.</li>
+<li><strong>Managed care contracting</strong> negotiates payer contracts; <strong>revenue integrity</strong> keeps the chargemaster and charge capture correct.</li>
+<li>Systems: the EHR and practice management system, a clearinghouse, and point tools for each step. Many providers outsource part or all of the cycle.</li>
+</ul>
+
+<h3>The numbers a revenue cycle leader watches</h3>
+<div class="tw scroll"><table class="stack"><thead><tr><th>Measure</th><th>What it tells you</th></tr></thead><tbody>
+<tr><td>Clean claim rate</td><td>Share of claims accepted and paid without rework</td></tr>
+<tr><td>Initial denial rate</td><td>Share of claims or dollars denied on first submission</td></tr>
+<tr><td>Final denial rate (write-offs)</td><td>Money never recovered</td></tr>
+<tr><td>Days in accounts receivable</td><td>How long, on average, until money arrives</td></tr>
+<tr><td>Net collection rate</td><td>Collected as a share of what was collectible under contracts</td></tr>
+<tr><td>Cost to collect</td><td>Revenue cycle spend per dollar collected</td></tr>
+</tbody></table></div>
+
+<h3>Where things stand in 2026</h3>
+<p>Kodiak's data across 2,400 hospitals put the overall initial denial rate at 10.63% in the first half of 2026, down from 12.00% a year earlier. Medicare Advantage inpatient claims were denied at 9.15%, more than double traditional Medicare's 4.21%, and claims to private payers were initially denied 19.98% of the time. In Experian Health's 2026 survey, 40% of providers said 10% or more of their claims are denied.</p>
+
+<h3>Who sells to providers</h3>
+<p>Large platforms cover the whole cycle and are racing toward automation: Waystar is adding agentic AI with the stated goal of an autonomous revenue cycle, and R1 RCM has invested in its own autonomous operating system. Experian Health, Inovalon and many point-solution start-ups compete step by step; EHR vendors sell their own tools too.</p>
+
+<div class="box"><h4>Engineer's lens</h4><ul>
+<li>The buyer is usually a CFO or head of revenue cycle; the value is cash sooner and staff hours saved, not "AI".</li>
+<li>Most revenue cycle software is workflow: work queues, prioritization by dollars and age, and handoffs between teams.</li></ul></div>
+<div class="quiz" data-q="rcm"></div>
+<div class="src">Sources: <ul>
+<li><a href="https://www.healthcaredive.com/news/Insurers-deny-less-just-to-claw-back-more-later-analysis/883582/">Healthcare Dive: Kodiak 2026 denial analysis</a></li>
+<li><a href="https://www.techtarget.com/revcyclemanagement/news/366651012/Insurers-deny-less-just-to-claw-back-more-later-analysis">TechTarget: private payer denial rate</a></li>
+<li><a href="https://www.experian.com/blogs/healthcare/state-of-claims-2026-why-denials-remain-an-uphill-climb/">Experian Health: State of Claims 2026</a></li>
+<li><a href="https://techtarget.com/revcyclemanagement/news/366637224/Waystar-adds-agentic-AI-in-move-to-autonomous-revenue-cycle">TechTarget: Waystar and R1 autonomous revenue cycle</a></li></ul></div>
+</article>
+<article id="frontend" hidden>
+<header><div class="kick">Lesson</div>
+<h2>Most avoidable denials are born at the front desk</h2>
+<p class="dek">Patient access gets identity, coverage, authorization and the patient's share right before the visit. Mistakes here surface weeks later as denials.</p></header>
+
+<figure>
+<div class="scroll"><svg class="dg" data-d="access" role="img" aria-label="Patient access flow: schedule, register, verify eligibility, check authorization, estimate"></svg></div>
+<figcaption>Registration and eligibility checks come first; coverage discovery runs when no insurance is found; authorization is requested when the service needs it; then the patient's share is estimated and collected.</figcaption>
+<div class="key"><span><i></i>Where extracted payer rules help most</span></div>
+</figure>
+
+<h3>The steps</h3>
+<ul>
+<li><strong>Registration</strong>: demographics and the insurance card exactly as the payer has them. A mistyped member ID or date of birth is a guaranteed rejection.</li>
+<li><strong>Eligibility and benefits</strong>: a real-time 270/271 check of active coverage, deductible left, copays and whether a referral is needed. Medicare patients also answer a questionnaire to find any other insurance that should pay first.</li>
+<li><strong>Coverage discovery</strong>: when a patient says they're uninsured, tools search for coverage they didn't mention, such as Medicaid.</li>
+<li><strong>Prior authorization</strong>: decide whether the service needs one for this payer and plan, gather clinical documentation, submit, track and attach the number to the claim.</li>
+<li><strong>Estimates and collection</strong>: patients get price estimates; uninsured and self-pay patients are entitled to a good faith estimate under the No Surprises Act. Financial counselors screen for Medicaid and charity care.</li>
+</ul>
+
+<h3>Why 2027 makes this harder</h3>
+<p>Medicaid expansion adults will have eligibility re-checked every six months instead of yearly, with work requirements starting by January 1, 2027. Coverage will change between scheduling and service more often, so eligibility checks need to run again close to the visit.</p>
+
+<div class="box"><h4>Engineer's lens</h4><ul>
+<li>Payers' 271 responses vary in completeness and wording; any product built on them needs a normalization layer per payer.</li>
+<li>Front-end tools succeed on speed at the desk. A check that takes a minute won't be used.</li></ul></div>
+<div class="quiz" data-q="frontend"></div>
+<div class="src">Sources: <ul><li><a href="https://www.kff.org/medicaid/issue-brief/a-closer-look-at-the-work-requirement-provisions-in-the-2025-federal-budget-reconciliation-law/">KFF: Medicaid work requirement provisions</a></li></ul></div>
+</article>
+<article id="midcycle" hidden>
+<header><div class="kick">Lesson</div>
+<h2>The middle of the cycle turns clinical notes into codes and charges, and that is where the money is decided</h2>
+<p class="dek">Clinical documentation improvement, coding and charge capture decide what can be billed. The payer's audits test the same decisions afterwards.</p></header>
+
+<figure>
+<div class="scroll"><svg class="dg" data-d="mid" role="img" aria-label="Mid-cycle flow from physician notes through CDI and coding to a claim, with later payer audit"></svg></div>
+<figcaption>CDI reviews notes and queries physicians when unclear; coders assign codes; a grouper assigns the DRG; charges come from the chargemaster; payers may later audit the result.</figcaption>
+</figure>
+
+<h3>Clinical documentation improvement</h3>
+<p>CDI specialists, usually nurses, review inpatient records while the patient is still in hospital. When notes are vague ("heart failure" without type, or symptoms that might be sepsis) they send the physician a <strong>query</strong> asking for clarification. Queries must not lead the physician toward a higher-paying answer. Better documentation can add a CC or MCC and change the DRG, and it also feeds risk adjustment in Medicare Advantage.</p>
+
+<h3>Coding</h3>
+<p>Professional coders assign CPT and ICD-10-CM codes for clinicians' services; facility coders assign ICD-10-PCS procedures and diagnoses that group to a DRG for inpatient stays. Computer-assisted and "autonomous" coding tools now suggest or assign codes directly, with coders reviewing exceptions.</p>
+
+<h3>Charge capture and the chargemaster</h3>
+<p>Every supply, drug and service must become a charge line from the chargemaster with the right revenue code and HCPCS code. Missed charges are lost revenue; wrong mappings produce denials. Revenue integrity teams reconcile charges against documentation.</p>
+
+<h3>Where payers push back</h3>
+<p>The same decisions come back as payer reviews: DRG validation (was the MCC supported?), clinical validation (did the patient meet sepsis criteria, and which definition applies?), and visit-level audits. Disagreement over which clinical definition to use is one of the most common hospital-payer disputes.</p>
+
+<div class="box"><h4>Engineer's lens</h4><ul>
+<li>"More accurate documentation" and "upcoding" can look identical in data; the difference is whether the record supports it. Build for evidence, not for score.</li>
+<li>Autonomous coding is judged on its audit pass rate. Any AI that changes codes needs a traceable reason per code.</li></ul></div>
+<div class="quiz" data-q="midcycle"></div>
+</article>
+<article id="backend" hidden>
+<header><div class="kick">Lesson</div>
+<h2>The back end gets claims paid, works every denial and feeds lessons upstream</h2>
+<p class="dek">Claim scrubbing, follow-up, payment posting, denials and appeals. A good denials team spends as much effort on preventing the next denial as on recovering this one.</p></header>
+
+<figure>
+<div class="scroll"><svg class="dg" data-d="denial" role="img" aria-label="Denial management loop from remittance to root cause and prevention"></svg></div>
+<figcaption>A denial is categorized, worked and recovered or written off; its root cause goes back to the step that failed so it doesn't happen again.</figcaption>
+</figure>
+
+<h3>Getting the claim out clean</h3>
+<p>A <strong>claim scrubber</strong> checks each claim before it leaves, against format rules, NCCI and, in the better tools, payer-specific policies. The clearinghouse returns rejections; claim status inquiries (276/277) track claims stuck at the payer. Follow-up teams work queues sorted by dollars and age, racing timely filing deadlines.</p>
+
+<h3>Denials and appeals</h3>
+<ul>
+<li><strong>Categories</strong>: registration and eligibility, authorization, coding, medical necessity and clinical, timely filing, duplicates, coordination of benefits.</li>
+<li><strong>Decide</strong>: correct and resubmit (for fixable errors), appeal (when the payer is wrong), or write off.</li>
+<li><strong>Appeal letters</strong> cite the payer's own policy and clinical evidence; clinical denials often start with a peer-to-peer call between physicians.</li>
+<li><strong>Cost</strong>: a Premier survey estimated hospitals spend about $43.84 per claim fighting denials, and that more than half of initially denied private-payer claims were eventually paid.</li>
+</ul>
+
+<h3>Payment posting</h3>
+<p>Electronic remittances (835) are auto-posted to patient accounts and matched to bank deposits; contractual adjustments are written off; denied lines go to work queues; the patient's share moves to patient billing, or to a secondary insurer.</p>
+
+<div class="box"><h4>Engineer's lens</h4><ul>
+<li>Root-cause categories are only useful if they map to an owner who can fix them (registration, CDI, coding, contracting).</li>
+<li>Prevention metrics (repeat denials for the same reason) matter more than recovery metrics over time.</li></ul></div>
+<div class="quiz" data-q="backend"></div>
+<div class="src">Sources: <ul><li><a href="https://www.techtarget.com/revcyclemanagement/news/366599884/Private-payers-initially-deny-nearly-15-of-medical-claims">TechTarget: Premier survey on private payer denials</a></li></ul></div>
+</article>
+<article id="underpay" hidden>
+<header><div class="kick">Lesson</div>
+<h2>Providers model every contract to catch underpayments, and payers can run the same math from their side</h2>
+<p class="dek">Contract terms, expected reimbursement, variances and disputes, including the arbitration path for out-of-network bills.</p></header>
+
+<figure>
+<div class="scroll"><svg class="dg" data-d="contract" role="img" aria-label="Provider contract variance flow: contract terms to expected reimbursement, compared with paid amount"></svg></div>
+<figcaption>The provider models expected reimbursement from contract terms, compares it with what was paid, and disputes variances above a threshold.</figcaption>
+<div class="key"><span><i></i>The same calculation a payer can run from its side</span></div>
+</figure>
+
+<h3>What is in a payer contract</h3>
+<ul>
+<li>Rates: a fee schedule, a percentage of Medicare, per diems, case rates or DRG-based rates.</li>
+<li>Carve-outs (implants, expensive drugs), stop-loss terms for very costly stays, and "lesser of charges or contract rate" clauses.</li>
+<li>Rules: timely filing, authorization, the plan's right to audit, the lookback window, and the dispute process.</li>
+</ul>
+
+<h3>Contract management and underpayment recovery</h3>
+<p>Contract management systems load these terms, compute an expected payment for every claim, flag variances above a threshold, and route them to staff or to recovery vendors (often paid a share of what they recover). Typical findings: wrong fee schedule year loaded at the payer, reductions applied wrongly, carve-outs paid at the base rate.</p>
+
+<h3>Out-of-network disputes</h3>
+<p>For bills covered by the No Surprises Act, the path is negotiation and then arbitration. Arbitrators awarded more than the plan's median in-network rate in 87% of decisions in the second half of 2025, and providers win about 85% of resolved cases. A few large provider groups and intermediaries file most disputes.</p>
+
+<div class="box"><h4>Engineer's lens</h4><ul>
+<li>Expected-payment engines live or die on contract modeling. Make contract terms data with versions and effective dates, not code.</li>
+<li>Pick a side deliberately. Building the same engine for plans and providers is efficient; selling it to both sides of the same dispute is a conflict.</li></ul></div>
+<div class="quiz" data-q="underpay"></div>
+<div class="src">Sources: <ul>
+<li><a href="https://www.hfma.org/payment-reimbursement-and-managed-care/no-surprises-act-idr-data-provider-wins/">HFMA: IDR data, second half of 2025</a></li>
+<li><a href="https://www.beckerspayer.com/payer/5-no-surprises-act-updates-2">Becker's Payer: No Surprises Act updates</a></li></ul></div>
+</article>
+<article id="twoseats" hidden>
+<header><div class="kick">Lesson</div>
+<h2>Every payer control has a provider counter-move, and both sides are now automating</h2>
+<p class="dek">See the whole market as one table, and you can place any product, including your own, on the right side of it.</p></header>
+
+<div class="tw scroll"><table class="stack"><thead><tr><th>Payer control</th><th>Provider counter</th><th>Product opportunity</th></tr></thead><tbody>
+<tr><td>Prior authorization lists and criteria</td><td>Authorization checking and submission automation</td><td>Structured, versioned authorization rules</td></tr>
+<tr><td>Pre-pay claim edits</td><td>Claim scrubbers with payer-specific rules</td><td>Same extracted policies, opposite user</td></tr>
+<tr><td>Medical necessity denials</td><td>CDI, appeal letters with clinical evidence</td><td>Denial-criteria explanations</td></tr>
+<tr><td>DRG and clinical validation audits</td><td>Audit defense, CDI</td><td>Clinical criteria extraction</td></tr>
+<tr><td>Post-pay recovery and offsets</td><td>Audit management, recoupment tracking</td><td>Payer-side payment analytics</td></tr>
+<tr><td>Plan's own pricing errors</td><td>Contract variance and underpayment recovery</td><td>Payer-side underpayment detection</td></tr>
+<tr><td>Out-of-network pricing (median in-network rate)</td><td>Arbitration filings</td><td>Specialist arbitration services</td></tr>
+<tr><td>Policy changes</td><td>Payer policy monitoring</td><td>Automated policy change detection</td></tr>
+</tbody></table></div>
+
+<h3>The "battle of the bots"</h3>
+<p>As payers automate denials and providers automate appeals, volume and administrative cost rise on both sides. The structural exit is shared, machine-readable rules: the 2027 prior-authorization APIs and the HL7 Da Vinci guides behind them push toward payers publishing requirements that provider systems can query directly. Turning prose policy into structured, versioned rules is the core skill underneath that future.</p>
+
+<h3>Where the conflicts are</h3>
+<ul>
+<li>Rule content built for one client usually belongs to that client; reusing it elsewhere needs their agreement.</li>
+<li>Serving plans and providers in the same dispute damages trust with both. A company that does both needs separate teams, data and contracts.</li>
+<li>Decide which side a product serves before talking to prospects on the other side.</li>
+</ul>
+
+<div class="box"><h4>Engineer's lens</h4><ul>
+<li>When someone proposes a new product idea in this domain, place it in this table first: which control or counter is it, who pays for it, and who is on the other side?</li>
+<li>The durable asset is accurate, current, structured rules. Workflows can be copied; good rule content is slow to build.</li></ul></div>
+<div class="quiz" data-q="twoseats"></div>
+<div class="src">Sources: <ul><li><a href="https://www.cms.gov/prior-authorization-api">CMS: Prior Authorization API</a></li></ul></div>
+</article>
+</main></div>
+<footer class="foot"><div class="in">
+<p>Written for learning, not as legal, billing or medical advice. Figures and rules are as of December 2026; check the linked sources before relying on them.</p>
+<p>Signing in is optional. If you do, we store your email address and your lesson progress, nothing else. CPT is a registered trademark of the American Medical Association.</p>
+</div></footer>
+<script src="config.js"></script>
+<script src="vendor/supabase-2.119.2.js"></script>
+<script>
+{
+const DG={
+lob:{w:900,h:360,n:[['cms',300,20,300,56,'CMS','federal programs','s'],['emp',640,20,240,56,'Employers, individuals','buy coverage'],['ffs',20,140,200,60,'Traditional Medicare','claims paid by MACs'],['ma',240,140,200,60,'Medicare Advantage','private plans'],['mcd',460,140,200,60,'Medicaid','state-run, often MCOs'],['com',680,140,200,60,'Commercial','fully insured, self-funded'],
+ ['r1',20,262,200,76,'Follows','NCDs, MAC LCDs|NCCI, Medicare pricing'],['r2',240,262,200,76,'Follows','NCD/LCD first; own|criteria only for gaps'],['r3',460,262,200,76,'Follows','state rules, Medicaid|NCCI, plan policies'],['r4',680,262,200,76,'Follows','own medical, payment|policies; state or ERISA']],
+ e:[['cms','ffs',''],['cms','ma',''],['cms','mcd','matching funds'],['emp','com','premiums'],['ffs','r1',''],['ma','r2',''],['mcd','r3',''],['com','r4','']]},
+journey:{w:940,h:460,l:[[0,125,'Provider'],[125,100,'Clearinghouse'],[225,235,'Payer']],
+ n:[['remit',20,36,160,62,'Post payment','work denials'],['elig',200,36,160,62,'Eligibility','270 / 271'],['pa',380,36,160,62,'Prior auth','278, portal, fax'],['care',560,36,160,62,'Care + notes','documentation'],['bill',740,36,180,62,'Code and bill','837 claim'],
+ ['scrub',740,148,180,60,'Scrub and route','999, 277CA'],['fe',740,252,180,62,'Front-end edits','reject if malformed'],['ben',560,252,160,62,'Eligible? Benefit?','auth on file?'],['edit',380,252,160,62,'Claim edits','NCCI, plan policy','a'],['price',200,252,160,62,'Price the line','contract, fees'],['pay',20,252,160,62,'Pay','835, EOB'],
+ ['deny',380,378,160,62,'Denial','CARC, RARC codes','w'],['appeal',560,378,160,62,'Appeal','or corrected claim']],
+ e:[['elig','pa',''],['pa','care',''],['care','bill',''],['bill','scrub',''],['scrub','fe',''],['fe','ben',''],['ben','edit',''],['edit','price',''],['price','pay',''],['pay','remit','money + remit'],['edit','deny','fails'],['deny','appeal',''],['appeal','fe','resubmit']]},
+coverage:{w:900,h:380,n:[['q0',20,20,200,56,'Service billed','or requested'],['q1',290,20,240,56,'Covered benefit','in this member\u2019s plan?'],['no1',600,20,280,56,'Excluded benefit','deny','w'],
+ ['med',20,160,250,64,'Traditional Medicare','NCD, then MAC\u2019s LCD + article'],['ma',320,160,260,64,'Medicare Advantage','NCD/LCD first; own criteria for gaps'],['com',630,160,250,64,'Commercial, Medicaid plan','medical policy, licensed criteria'],
+ ['q2',320,300,260,56,'Criteria met','for this patient on this date?','s'],['yes',20,300,210,56,'Cover','then edit and price'],['no2',660,300,220,56,'Deny','not medically necessary','w']],
+ e:[['q0','q1',''],['q1','no1','no'],['q1','med',''],['q1','ma','yes'],['q1','com',''],['med','q2',''],['ma','q2',''],['com','q2',''],['q2','yes','met'],['q2','no2','not met']]},
+pa:{w:900,h:350,n:[['sub',20,30,240,64,'Provider asks','portal, fax, 278; FHIR API by 2027'],['rev',330,30,240,64,'Plan reviews','criteria; clinician decides','s'],['ok',640,30,240,56,'Approved','auth number on file'],['pend',330,170,240,56,'Pended','needs more records'],['den',640,170,240,56,'Denied','specific reason required','w'],['p2p',640,272,240,56,'Peer-to-peer','then formal appeal'],
+ ['clk',20,250,250,78,'Decision clock (2026)','72 h urgent, 7 days standard|MA, Medicaid, CHIP','s']],
+ e:[['sub','rev',''],['rev','ok','met'],['rev','den','not met'],['rev','pend','missing info'],['pend','sub','records sent'],['den','p2p','dispute']]},
+drug:{w:900,h:260,n:[['lab',20,30,200,64,'FDA label','dose: 5 mg/kg','a'],['dose',240,30,200,64,'Patient dose','80 kg × 5 = 400 mg'],['code',460,30,200,64,'HCPCS J1745','billing unit: 10 mg'],['units',680,30,200,64,'Units billed','400 ÷ 10 = 40'],
+ ['comp',20,170,200,64,'Compendia','NCCN: off-label evidence','a'],['pol',350,170,220,64,'Plan drug policy','covered uses, dose limits'],['edit',680,170,200,64,'Claim edits','diagnosis match, max units']],
+ e:[['lab','dose',''],['dose','code',''],['code','units',''],['lab','pol','on-label uses'],['comp','pol','off-label'],['pol','edit','rules'],['units','edit','checked']]},
+pi:{w:940,h:240,n:[['t1',10,18,517,26,'Before payment: stop it','','t'],['t2',675,18,251,26,'After payment: claw it back','','t'],
+ ['s1',10,70,118,58,'Claim in',''],['s2',143,70,118,58,'Front-end','format, eligibility'],['s3',276,70,118,58,'Edits','coding, clinical','a'],['s4',409,70,118,58,'Review','records, nurses'],['s5',542,70,118,58,'Paid','','s'],['s6',675,70,118,58,'Data mining','outliers'],['s7',808,70,118,58,'Audit','recover refunds'],
+ ['b1',10,160,517,54,'','cheaper, no recovery cost|but a wrong edit hits a provider','t'],['b2',675,160,251,54,'','slower, abrasive|recovers only part','t']],
+ e:[['s1','s2',''],['s2','s3',''],['s3','s4',''],['s4','s5',''],['s5','s6',''],['s6','s7','']]}
+};
+
+const Q={
+coverage:[
+ ['A CPAP claim with a January 2026 date of service is reviewed in December 2026. The LCD changed in July. Which version applies?',['The current version','The version in force on the date of service','Whichever is more generous','The version when the claim was received'],1,'Coverage is judged on the policy in force on the date of service. This is why revision history and effective dates matter so much.'],
+ ['Where do you usually find the ICD-10 codes that support medical necessity for a Medicare LCD?',['In the NCD','In the LCD\u2019s billing and coding article','In the fee schedule','In the 835'],1,'Coding detail, including covered diagnosis codes, typically lives in the article that accompanies the LCD.'],
+ ['An MA plan wants stricter criteria than an existing LCD for a service. What does the 2024 rule allow?',['Anything, if published','Nothing: internal criteria are only allowed where Medicare\u2019s are not fully established, and must be public and evidence-based','Stricter criteria if approved by the state','Stricter criteria for new members only'],1,'MA plans must follow NCDs and LCDs where they fully establish criteria. Internal criteria fill gaps only.']],
+rules:[
+ ['What does a Medically Unlikely Edit limit?',['Which diagnoses can be billed','The units of a code per patient per day','How often a plan reviews a policy','Which modifiers exist'],1,'MUEs cap units of service per code per patient per day, catching errors such as 10 units instead of 1.'],
+ ['Which kind of document answers "may modifier 59 separate these two codes on the same day"?',['Medical policy','Payment (reimbursement) policy or NCCI','Fee schedule','FDA label'],1,'That is a billing rule. Medical policies cover clinical necessity; fee schedules cover price.'],
+ ['A second procedure in the same session is paid at half rate. Which rule is that?',['Global surgery','Multiple procedure payment reduction','Bilateral surgery','Medically unlikely edit'],1,'The highest-valued procedure is paid in full and later ones at a reduced rate. Missing it is a classic overpayment.']],
+auth:[
+ ['From January 2026, what is the deadline for a standard prior authorization decision by a Medicare Advantage plan?',['72 hours','7 calendar days','14 calendar days','30 days'],1,'CMS-0057-F sets 72 hours for urgent and 7 calendar days for standard requests for MA, Medicaid and CHIP.'],
+ ['How does WISeR differ from Medicare Advantage prior authorization?',['It covers drugs only','It adds prior authorization to traditional Medicare in six states, run by technology companies','It replaces MA prior authorization','It applies only to commercial plans'],1,'WISeR is a CMS model testing prior authorization or pre-payment review in traditional Medicare, which historically used very little of it.'],
+ ['Why might a yes/no "authorization required" flag misfire?',['Flags are slow to query','The requirement is often conditional on setting, line of business or units','Providers ignore flags','Fee schedules never mention authorization'],1,'Real policies say "required in outpatient hospital" or "above 12 visits". A flag can only be right for one of those conditions.']],
+drugs:[
+ ['An infusion given in a clinic and billed on a medical claim is usually coded with:',['An NDC only','A HCPCS J-code with units','An ICD-10-PCS code','A revenue code only'],1,'Clinic-given drugs are billed under the medical benefit with HCPCS codes; many payers also ask for the NDC.'],
+ ['A patient receives 400 mg. The code\u2019s descriptor says "per 10 mg". How many units?',['4','10','40','400'],2,'400 ÷ 10 = 40 units. Wrong arithmetic here is a common, expensive error.'],
+ ['What does NCCN category 2A mean?',['High-level evidence, uniform consensus','Lower-level evidence, uniform NCCN consensus that it is appropriate','Lower-level evidence, major disagreement','Not recommended'],1,'Category 2A rests on lower-level evidence with uniform panel consensus. Many plans cover 1 and 2A uses.']],
+integrity:[
+ ['What is the leading cause of Medicare fee-for-service improper payments?',['Fraud rings','Insufficient documentation, with medical necessity errors close behind','Wrong member addresses','Clearinghouse outages'],1,'CMS attributes most improper payments to missing or insufficient documentation, not fraud.'],
+ ['Why do plans prefer catching errors before payment?',['It needs no rules','Money never leaves, so there is no recovery cost, though it needs high precision','Providers like it more','It is required by law'],1,'Pre-pay is cheaper but unforgiving: a false edit lands on a provider immediately.'],
+ ['What mainly separates fraud from abuse?',['The dollar amount','Intent: fraud is knowing deception','The payer type','Whether a vendor found it'],1,'The spectrum runs from error and waste to abuse and fraud; intent is the dividing line.']]
+};
+
+Object.assign(DG,{
+nsa:{w:900,h:270,n:[['oon',20,30,200,64,'Out-of-network bill','emergency or in-network site'],['pt',20,180,200,64,'Patient pays','in-network cost share only','s'],['init',260,30,190,64,'Plan pays or denies','within 30 days'],['neg',490,30,180,64,'Open negotiation','30 days'],['idr',710,30,170,64,'IDR arbitration','each side: one offer'],['pick',710,180,170,64,'Arbiter picks one','binding; loser pays fee'],['qpa',460,180,200,64,'Qualifying payment','median in-network rate']],
+ e:[['oon','pt','protected'],['oon','init',''],['init','neg',''],['neg','idr',''],['idr','pick',''],['qpa','idr','key factor']]},
+paysys:{w:900,h:340,n:[['clm',20,135,170,60,'Medicare claim',''],['pro',250,20,200,56,'Professional','837P'],['ins',250,135,200,56,'Institutional','837I'],['dme',250,250,200,56,'Supplier','DME, lab'],
+ ['mpfs',520,10,360,46,'Physician fee schedule','RVUs × GPCI × conversion factor'],['ipps',520,70,360,46,'Inpatient: IPPS','MS-DRG weight × hospital base rate','s'],['opps',520,126,360,46,'Outpatient: OPPS','APC weight × conversion factor'],['post',520,182,360,46,'SNF, home health','case-mix systems (PDPM, PDGM)'],['dmepos',520,238,360,44,'DMEPOS fee schedule',''],['clfs',520,290,360,44,'Clinical lab fee schedule','']],
+ e:[['clm','pro',''],['clm','ins',''],['clm','dme',''],['pro','mpfs',''],['ins','ipps',''],['ins','opps',''],['ins','post',''],['dme','dmepos',''],['dme','clfs','']]},
+lifecycle:{w:940,h:290,n:[['m1',10,30,175,64,'Monitor sources','policies, LCDs, labels'],['m2',195,30,175,64,'Interpret policy','structured guideline','a'],['m3',380,30,175,64,'Specify rule','conditions, action'],['m4',565,30,175,64,'Configure','per client, LOB, state'],['m5',750,30,180,64,'Test on claims','shadow mode first'],
+ ['m6',750,200,180,64,'Notify providers','before effective date'],['m7',565,200,175,64,'Go live','on effective date'],['m8',380,200,175,64,'Monitor','hits, savings, appeals'],['m9',195,200,175,64,'Update or retire','']],
+ e:[['m1','m2',''],['m2','m3',''],['m3','m4',''],['m4','m5',''],['m5','m6',''],['m6','m7',''],['m7','m8',''],['m8','m9',''],['m9','m1','policy changed']]},
+audit:{w:940,h:290,n:[['a1',10,30,170,64,'Select claims','analytics, data mining'],['a2',200,30,170,64,'Request records','from provider'],['a3',390,30,170,64,'Clinical review','coders, nurses'],['a4',580,30,170,64,'Findings','overpayment amount'],['a5',770,30,160,64,'Notify provider','with rationale'],
+ ['a6',770,200,160,64,'Provider appeals','within deadline'],['a7',580,200,170,64,'Recover','refund or offset'],['a8',390,200,170,64,'Fix upstream','new pre-pay rule','s']],
+ e:[['a1','a2',''],['a2','a3',''],['a3','a4',''],['a4','a5',''],['a5','a6','disputes'],['a5','a7','agrees'],['a6','a7',''],['a7','a8',''],['a8','a1','fewer next time']]},
+rcm:{w:940,h:480,l:[[0,130,'Front end'],[130,130,'Middle'],[260,220,'Back end']],
+ n:[['f1',20,40,160,58,'Schedule',''],['f2',200,40,160,58,'Register','demographics, card'],['f3',380,40,160,58,'Eligibility','270 / 271'],['f4',560,40,160,58,'Prior auth','if required'],['f5',740,40,180,58,'Estimate, collect','patient share'],
+ ['m1',740,166,180,58,'Visit + notes','EHR'],['m2',560,166,160,58,'CDI','clarify notes'],['m3',380,166,160,58,'Coding','ICD-10, CPT'],['m4',200,166,160,58,'Charges','chargemaster'],
+ ['b1',20,296,160,58,'Scrub + submit','837 claim'],['b2',200,296,160,58,'Follow up','claim status'],['b3',380,296,160,58,'Post payment','835, deposits'],['b4',560,296,160,58,'Patient billing','statements'],['b5',380,408,160,58,'Denials, appeals','work queues','w']],
+ e:[['f1','f2',''],['f2','f3',''],['f3','f4',''],['f4','f5',''],['f5','m1',''],['m1','m2',''],['m2','m3',''],['m3','m4',''],['m4','b1',''],['b1','b2',''],['b2','b3',''],['b3','b4',''],['b3','b5','denied lines'],['b5','b1','resubmit']]},
+access:{w:940,h:260,n:[['s1',10,30,170,64,'Schedule',''],['s2',195,30,170,64,'Register','demographics, card'],['s3',380,30,170,64,'Verify eligibility','270 / 271'],['s4',565,30,170,64,'Auth needed?','for this plan','s'],['s5',750,30,180,64,'Estimate, collect','patient share'],
+ ['d1',380,180,170,64,'Coverage discovery','find unknown cover'],['d2',565,180,170,64,'Submit auth','clinicals, track','a'],['d3',750,180,180,64,'Visit','']],
+ e:[['s1','s2',''],['s2','s3',''],['s3','s4',''],['s3','d1','none found'],['s4','d2','yes'],['s4','s5',''],['d2','s5','approved'],['s5','d3','']]},
+mid:{w:940,h:260,n:[['n1',10,30,170,64,'Physician notes','in the EHR'],['n2',195,30,170,64,'CDI review','inpatient, concurrent'],['n3',380,30,170,64,'Coding','ICD-10, CPT, PCS'],['n4',565,30,170,64,'Grouper','MS-DRG'],['n5',750,30,180,64,'Claim','with charges'],
+ ['q',195,180,170,64,'Query physician','non-leading','s'],['cdm',565,180,170,64,'Chargemaster','prices, rev codes'],['au',750,180,180,64,'Payer audit','DRG, clinical validation','w']],
+ e:[['n1','n2',''],['n2','q','unclear?'],['q','n1','clarified'],['n2','n3',''],['n3','n4',''],['n4','n5',''],['cdm','n5',''],['n5','au','later']]},
+denial:{w:940,h:270,n:[['e1',10,30,170,64,'835 with denial','CARC, RARC'],['e2',200,30,170,64,'Categorize','front, coding, clinical'],['e3',390,30,170,64,'Decide','fix, appeal, write off'],['e4',580,30,170,64,'Work it','letter, records, P2P'],['e5',770,30,160,64,'Outcome','paid or written off'],
+ ['r1',580,190,170,64,'Root cause','which step failed?'],['r2',200,190,170,64,'Prevent upstream','registration, CDI, rules','s']],
+ e:[['e1','e2',''],['e2','e3',''],['e3','e4',''],['e4','e5',''],['e5','r1','either way'],['r1','r2','feed back'],['r2','e1','fewer denials']]},
+contract:{w:940,h:270,n:[['terms',10,30,200,64,'Contract terms','rates, carve-outs, stop-loss'],['expr',270,30,210,64,'Expected payment','modeled per claim'],['paid',270,180,210,64,'Paid amount','from the 835'],['var',540,100,190,64,'Variance','expected − paid','a'],['dis',780,30,150,64,'Dispute','appeal, recover'],['ok',780,180,150,64,'Matches','no action']],
+ e:[['terms','expr',''],['expr','var',''],['paid','var',''],['var','dis','underpaid'],['var','ok','within limit']]}
+});
+Object.assign(Q,{
+codingdeep:[
+ ['Since 2021, how is an office visit level chosen?',['By the diagnosis count','By medical decision making or total time on the date','By the length of the note','By the patient\u2019s age'],1,'Office and outpatient visits are leveled by medical decision making (two of three elements) or total time.'],
+ ['What does an ICD-10-CM Excludes1 note mean?',['Code both together','The two conditions are never coded together','Code the other one first','The code is retired'],1,'Excludes1 means mutually exclusive; Excludes2 means both may be coded.'],
+ ['What does modifier 26 indicate?',['Bilateral procedure','Professional component only','Repeat procedure','Distinct service'],1,'26 is the professional component (for example the reading of an image); TC is the technical component.'],
+ ['What do you need before showing CPT code descriptors in a product?',['Nothing, they are public','A license from the AMA','CMS approval','A HIPAA agreement'],1,'CPT is owned and licensed by the AMA. ICD-10-CM and HCPCS Level II are public.']],
+institutional:[
+ ['What does a type of bill starting 011 mean?',['Hospital outpatient','Hospital inpatient','Skilled nursing','Home health'],1,'011x is hospital inpatient; 013x is hospital outpatient.'],
+ ['A stay ends with discharge status 02 (transfer to another acute hospital). What can that do?',['Nothing','Trigger a reduced transfer payment','Double the payment','Cancel the claim'],1,'Medicare\u2019s transfer policy can pay less than the full DRG when the patient is transferred early.'],
+ ['What happens to most outpatient services given in the three days before a Medicare inpatient admission?',['Paid separately','Bundled into the inpatient claim','Denied as experimental','Billed to the patient'],1,'The payment window rule bundles them into the inpatient stay; paying both is a duplicate.'],
+ ['Why does line-level gap analysis fail on DRG-priced stays?',['Lines have no codes','The stay is paid as one case amount, not per line','Charges are always zero','Hospitals don\u2019t use 835s'],1,'DRG payment is per case, so the gap must be computed at the claim level.']],
+fwa:[
+ ['What mainly separates fraud from error?',['Dollar amount','Intent','Payer type','Number of claims'],1,'Fraud requires knowing deception; errors and waste do not.'],
+ ['A therapist bills 30 hours of timed services in one day. What pattern is that?',['Unbundling','Impossible day','Phantom billing','Upcoding'],1,'More time billed than exists in a day is a classic analytics flag.'],
+ ['What is a qui tam suit?',['A provider appeal','A whistleblower suit under the False Claims Act','A Medicare audit','A state prompt-pay claim'],1,'Whistleblowers can sue on the government\u2019s behalf and share in recoveries.'],
+ ['What should a plan do about a provider on the OIG exclusion list?',['Pay at a discount','Not pay for federal program services; screen against the list','Pay only emergencies','Nothing'],1,'Federal programs may not pay excluded providers, so plans screen against the list.']],
+rcm:[
+ ['Which measure tells you how long money takes to arrive?',['Clean claim rate','Days in accounts receivable','Cost to collect','Initial denial rate'],1,'Days in AR measures the average time from service or billing to payment.'],
+ ['In the first half of 2026, how did Medicare Advantage inpatient denial rates compare with traditional Medicare?',['About the same','More than double','Half','Lower'],1,'Kodiak data showed 9.15% for MA inpatient claims against 4.21% for traditional Medicare.'],
+ ['Which team keeps the chargemaster and charge capture correct?',['Patient access','Revenue integrity','Managed care contracting','IT security'],1,'Revenue integrity owns chargemaster accuracy and charge reconciliation.'],
+ ['Who usually buys revenue cycle software?',['The chief medical officer','The CFO or head of revenue cycle','Individual coders','Patients'],1,'Revenue cycle tools are sold on cash and staff-time outcomes to finance leaders.']],
+frontend:[
+ ['A patient says they are uninsured. Which tool may find coverage they didn\u2019t mention?',['Claim scrubber','Coverage discovery','Chargemaster','Grouper'],1,'Coverage discovery searches for active insurance, such as Medicaid, the patient didn\u2019t report.'],
+ ['Which transaction checks eligibility in real time?',['837','835','270/271','278'],2,'270 is the inquiry and 271 the response.'],
+ ['Who is entitled to a good faith estimate under the No Surprises Act?',['Every Medicare patient','Uninsured and self-pay patients','Only emergency patients','Only in-network patients'],1,'Providers must give good faith estimates to uninsured and self-pay patients.'],
+ ['Why will Medicaid changes in 2027 increase front-end work?',['Medicaid ends','Six-monthly eligibility checks and work requirements will change coverage more often','Claims move to paper','Copays rise to 50%'],1,'More frequent eligibility changes mean eligibility must be re-checked close to each visit.']],
+midcycle:[
+ ['What is a CDI query?',['A database query','A request asking a physician to clarify documentation','A claim status check','A payer audit letter'],1,'CDI specialists ask physicians to clarify vague documentation, without leading them.'],
+ ['Why can CDI change inpatient payment?',['It changes the room rate','Clarified diagnoses can add a CC or MCC and change the DRG','It removes the deductible','It adds modifiers'],1,'Secondary diagnoses that count as complications move the stay to a higher-weighted DRG.'],
+ ['What is a frequent hospital-payer dispute in clinical validation?',['Parking fees','Which sepsis definition the patient had to meet','The hospital\u2019s name','The claim form color'],1,'Disputes over which clinical criteria apply, sepsis above all, are common.'],
+ ['What can claims data alone NOT settle in DRG validation?',['The DRG billed','Whether the medical record supports the coded complications','The discharge date','The payer'],1,'DRG and clinical validation need the medical record; claims data can only flag candidates.']],
+backend:[
+ ['A claim was denied because the member ID was mistyped at registration. Best action?',['Appeal with clinical evidence','Correct and resubmit','Write off','Ask for peer-to-peer'],1,'Fixable data errors are corrected and resubmitted; appeals are for disputing the payer\u2019s decision.'],
+ ['What do 276/277 transactions do?',['Submit claims','Check claim status','Post payments','Request authorization'],1,'276 asks for claim status and 277 answers.'],
+ ['Clinical denials often begin to be disputed through:',['A new registration','A peer-to-peer call between physicians','A chargemaster update','Patient statements'],1,'Physician-to-physician discussion often comes before a formal appeal.'],
+ ['Which metric best shows that denial prevention is working?',['Total appeals filed','Repeat denials for the same root cause going down','Number of staff','Days to post payment'],1,'Prevention means the same cause stops recurring.']]
+});
+Object.assign(DG,{
+money:{w:900,h:420,n:[['mem',20,30,180,60,'Members, employers','premiums, payroll taxes'],['prov',700,30,180,60,'Provider','hospital, doctor, supplier'],['gov',20,330,180,60,'CMS and states','Medicare, Medicaid funds'],['payer',350,170,200,64,'Health plan (payer)','decides, prices, pays','s'],['ch',700,170,180,60,'Clearinghouse','checks format, routes'],['pi',350,330,200,60,'Claim-editing vendor','coding and policy edits'],['rules',700,330,180,60,'Published rulebooks','policies, LCDs, fees']],
+ e:[['mem','payer','premiums'],['mem','prov','gets care'],['prov','ch','claim (837)'],['ch','payer','clean claim'],['payer','prov','payment (835)'],['gov','payer','capitation, rules'],['payer','pi','claims ⇄ edits'],['payer','rules','publishes policies'],['rules','pi','turned into edits']]},
+cob:{w:900,h:150,n:[['clm',20,40,190,64,'Claim','one service, two coverages'],['p1',250,40,190,64,'Primary plan','pays first, as if alone','s'],['p2',480,40,190,64,'Secondary plan','pays from what remains'],['mem',710,40,180,64,'Member','any balance left']],
+ e:[['clm','p1',''],['p1','p2',''],['p2','mem','']]}
+});
+Object.assign(Q,{
+start:[
+ ['Where do claim-editing vendors such as Lyric work in the money flow?',['On the provider side, before a claim is sent','Inside the plan\u2019s claim processing, before payment','Only at the employer, setting premiums','At the clearinghouse, fixing file formats'],1,'Claim-editing software checks inbound claims inside or beside the plan\u2019s claims system, before payment.'],
+ ['In the worked example, which number is set by the contract between provider and plan?',['The $250 billed charge','The $140 allowed amount','The $30 copay','The $110 plan payment'],1,'The contract sets the allowed amount. The provider sets the charge; the benefit plan sets the copay; the payment is what is left.'],
+ ['Who can the provider collect the $110 contractual write-off from?',['The patient','The plan, on appeal','No one','The employer'],2,'In-network providers agree to accept the allowed amount; the difference is written off.'],
+ ['Who carries the financial risk of claims in a self-funded employer plan?',['The insurer that administers it','The employer','The state','The provider'],1,'Self-funded employers pay claims from their own money and hire an administrator; many buy stop-loss cover for very large claims.'],
+ ['A provider group is paid by capitation. Does it still send claims?',['No, never','Yes, as encounter records used for tracking, quality and risk scores','Only for Medicare members','Only for denied services'],1,'Capitated providers still submit claims-like encounters, even though they are not paid per line.'],
+ ['Which of the four questions does an eligibility and coordination-of-benefits check answer?',['Who pays?','Is it covered?','Was it billed correctly?','How much?'],0,'Eligibility confirms coverage on the date of service; coordination of benefits decides which plan pays first.'],
+ ['About what share of the US economy went to health care in 2025?',['8%','12%','18.5%','25%'],2,'CMS reported $5.7 trillion in 2025, 18.5% of GDP.']],
+players:[
+ ['Which law mainly governs self-funded employer plans, which is why many state coverage mandates don\u2019t apply to them?',['HIPAA','ERISA','The Affordable Care Act','The Social Security Act'],1,'Self-funded plans fall under the federal ERISA law, which generally pre-empts state insurance mandates.'],
+ ['Who writes a Local Coverage Determination?',['CMS, for the whole country','Each Medicare Advantage plan','A Medicare Administrative Contractor, for its jurisdiction','The AMA'],2,'MACs write LCDs for their jurisdictions; CMS writes National Coverage Determinations.'],
+ ['A guideline from a plan\u2019s commercial medical policy is applied to its Medicare Advantage members. What is the main risk?',['None: plans use one policy for everyone','MA plans must follow NCDs and LCDs where they exist, so stricter commercial criteria could wrongly deny','Medicaid rules would apply instead','The claim would go to a MAC'],1,'Since 2024, MA plans must follow traditional Medicare\u2019s coverage criteria where they are fully established.'],
+ ['In 2026, about what share of eligible Medicare beneficiaries are in Medicare Advantage?',['25%','40%','55%','75%'],2,'KFF reports 55%, about 35 million of roughly 64 million people with Parts A and B.'],
+ ['Which part of Medicare covers physician visits and outpatient services?',['Part A','Part B','Part C','Part D'],1,'Part B covers doctors, outpatient hospital services, equipment and clinic-given drugs.'],
+ ['A person has both Medicare and Medicaid. Which usually pays first?',['Medicaid','Medicare','Whichever was billed first','They split it evenly'],1,'Medicaid is almost always the payer of last resort.'],
+ ['What is a Type 2 NPI?',['An individual clinician\u2019s identifier','An organization\u2019s identifier','A drug identifier','A payer identifier'],1,'Type 1 NPIs are for individuals; Type 2 for organizations such as hospitals and group practices.']],
+benefits:[
+ ['A claim\u2019s allowed amount is $1,000. The deductible is already met and coinsurance is 20%. What does the plan pay?',['$200','$800','$1,000','It depends on the billed charge'],1,'The member pays 20% ($200) and the plan pays the remaining $800 of the allowed amount.'],
+ ['Under the ACA, what share of premium must a large-group plan spend on care and quality?',['70%','80%','85%','95%'],2,'The medical loss ratio floor is 85% for large group and 80% for individual and small group.'],
+ ['What adjusts a Medicare Advantage plan\u2019s monthly payment for each member?',['The member\u2019s age only','A risk score built from the member\u2019s diagnoses','The number of claims filed','The plan\u2019s denial rate'],1,'CMS risk-adjusts MA payments with the CMS-HCC model, fully on version V28 for 2026.'],
+ ['Why can the member\u2019s share of the same claim differ depending on timing?',['Prices change daily','It depends on accumulator state, which depends on which claims were processed first','Members choose their share','Copays are random'],1,'Deductible and out-of-pocket counters change with each claim.'],
+ ['A member has $300 of deductible left and $2,800 left to the out-of-pocket maximum. A $20,000 allowed claim has 20% coinsurance. What does the member pay?',['$300','$2,800','$4,240','$20,000'],1,'$300 deductible, then 20% would be $3,940, but the out-of-pocket cap stops the total at $2,800.'],
+ ['A child is on both parents\u2019 plans. The mother was born in March, the father in July. Whose plan is primary under the birthday rule?',['The father\u2019s','The mother\u2019s','The older parent\u2019s','Whichever has the lower deductible'],1,'The parent whose birthday falls earlier in the calendar year has the primary plan.'],
+ ['What is the 2026 ACA out-of-pocket limit for self-only coverage?',['$9,200','$10,150','$10,600','$12,000'],2,'The revised 2026 limit is $10,600 self-only and $21,200 family; 2027 rises to $12,000.']],
+law:[
+ ['Which part of HIPAA makes X12 formats like the 837 and 835 mandatory?',['Privacy Rule','Security Rule','Transactions and code sets standards','Breach notification rule'],2,'HIPAA\u2019s administrative simplification provisions adopt standard transactions and code sets.'],
+ ['In No Surprises Act arbitration, what does the arbitrator do?',['Splits the difference','Picks one side\u2019s final offer','Sets the Medicare rate','Sends it to court'],1,'Each side submits one offer and the arbitrator chooses one.'],
+ ['From 2027, how often must states re-check Medicaid eligibility for expansion adults?',['Monthly','Every six months','Yearly','Every two years'],1,'The 2025 reconciliation law moves expansion adults to six-monthly redeterminations.'],
+ ['Which is a valid HIPAA de-identification method?',['Removing names only','Removing the 18 Safe Harbor identifiers, or an expert determination','Encrypting the file','Keeping full dates but removing addresses'],1,'HIPAA recognizes Safe Harbor and expert determination.'],
+ ['Which X12 transaction carries enrollment from an employer or exchange to a plan?',['834','835','837','270'],0,'The 834 is the benefit enrollment and maintenance transaction.'],
+ ['Under ERISA\u2019s claims rule, how long does a plan generally have to decide a post-service claim?',['72 hours','15 days','30 days','90 days'],2,'Generally 72 hours for urgent care, 15 days for other pre-service and 30 days for post-service claims.'],
+ ['What lets an uninsured patient use the No Surprises Act patient-provider dispute process?',['Any bill they dislike','A final bill at least $400 above the good faith estimate','A denied claim','A late payment'],1,'The dispute process applies when the bill exceeds the good faith estimate by at least $400.']],
+codes:[
+ ['A policy says "covered for E11.x". What kind of code is that?',['CPT procedure code','ICD-10-CM diagnosis code','HCPCS drug code','Revenue code'],1,'E11 is the ICD-10-CM category for type 2 diabetes.'],
+ ['On the sample claim, J3301 is billed with 4 units. How much drug was given?',['4 mg','10 mg','40 mg','400 mg'],2,'The billing unit is 10 mg, so 4 units is 40 mg.'],
+ ['What is the cheapest guard against invented codes in extracted or entered data?',['Use a larger model','Check every code by hand','Validate every code against the official code set for the date of service','Remove codes'],2,'A lookup against the right year\u2019s code list catches invented and retired codes automatically.'],
+ ['How are ICD-10 codes sent on an 837?',['With the decimal point','Without the decimal point','As numbers only','Only the first three characters'],1,'M17.11 is sent as M1711.'],
+ ['Convert the 10-digit NDC 12345-678-90 to the 11-digit billing format.',['012345-678-90','12345-0678-90','12345-678-090','12345-6780-90'],1,'Add a leading zero to the short segment: the 3-digit product segment becomes 0678.'],
+ ['Why must revenue code 0450 be stored as text?',['It contains letters','Storing it as a number drops the leading zero','It is too long','Revenue codes are secret'],1,'As a number it becomes 450, which no longer matches the official code.'],
+ ['Which code set has exactly seven characters, each with a fixed meaning?',['ICD-10-CM','CPT','ICD-10-PCS','HCPCS Level II'],2,'ICD-10-PCS codes are built from seven axes such as body part and approach.']],
+journey:[
+ ['A claim bounces at the clearinghouse because the NPI is missing. What is it, and what should the provider do?',['A denial; appeal it','A rejection; fix and resubmit','A pended claim; wait','An underpayment; dispute it'],1,'It never entered adjudication, so it is a rejection.'],
+ ['A remittance shows CO-97 on a line. Can the provider bill the patient for it?',['Yes','No: CO is a contractual write-off, and 97 means it was bundled','Only after appeal','Only for Medicare members'],1,'Group code CO is the provider\u2019s obligation; reason 97 means included in another service.'],
+ ['Why must payment analytics handle claim frequency codes 7 and 8?',['They mark emergencies','They are replacements and voids; ignoring them double counts payments','They identify Medicare','They show place of service'],1,'Use the latest version of each claim and net out voids.'],
+ ['A line has a $180 charge, CO-45 of $62 and PR-2 of $23.60. What was paid?',['$94.40','$118.00','$156.40','$180.00'],0,'$180 − $62 − $23.60 = $94.40. Every line must balance this way.'],
+ ['Which 835 segment holds provider-level adjustments, such as recovering an old overpayment?',['CLP','SVC','CAS','PLB'],3,'PLB adjustments apply to the provider\u2019s whole payment, not one claim.'],
+ ['Which acknowledgment says each claim was accepted for processing or rejected?',['TA1','999','277CA','835'],2,'TA1 covers the envelope and 999 the syntax; the 277CA reports claim-level acceptance.'],
+ ['Within how many days of the decision must a Medicare redetermination be requested?',['30','60','120','365'],2,'The first appeal level must be filed within 120 days.']],
+pricing:[
+ ['A hospital outpatient claim for Medicare is priced under which system?',['Physician fee schedule','IPPS with MS-DRGs','OPPS with APCs','DMEPOS fee schedule'],2,'Hospital outpatient services are priced by APC under OPPS.'],
+ ['The same principal diagnosis is coded with a major complication (MCC). What usually happens to payment?',['Nothing','It moves to a higher-weighted DRG and pays more','It is denied','It is priced per line'],1,'MS-DRGs split many conditions by CC and MCC.'],
+ ['Why are there two physician fee schedule conversion factors in 2026?',['One per region','One for qualifying advanced APM participants, one for others','One for hospitals, one for doctors','One for Medicare, one for Medicaid'],1,'2026 is the first year with separate conversion factors.'],
+ ['What is the simplest first scope for a tool that recomputes expected payments?',['Inpatient DRG claims','Professional claims priced from a fee schedule','Out-of-network arbitration claims','Pharmacy claims'],1,'Professional fee schedule pricing is line-level and needs no grouper.']],
+editing:[
+ ['Why run a new edit in shadow (informational) mode first?',['To make it faster','To estimate hits, savings and false positives before it denies anything','To avoid testing','Because the law requires it'],1,'Shadow mode shows real impact without touching payments.'],
+ ['An edit stops a visit billed on the same day as a minor procedure without modifier 25. Which family is it?',['Clinical','Coding or payment policy','Administrative duplicate','Frequency'],1,'It applies coding and global-period payment rules.'],
+ ['What is the most honest signal that an edit produces false positives?',['Its hit rate','Its savings','Its overturn rate on appeal','The number of codes it covers'],2,'Overturns show the edit was wrong in cases someone disputed.'],
+ ['At which life-cycle step is a published policy turned into structured, reviewed criteria?',['Configure','Interpret policy','Notify providers','Go live'],1,'Interpretation turns prose policy into criteria a rule author can specify.']],
+postpay:[
+ ['What is an offset?',['A refund cheque from the provider','Recovering money by reducing future payments to the same provider','A coding modifier','A pricing discount'],1,'Plans often deduct overpayments from later payments.'],
+ ['An analytics tool finds an overpayment older than the contract\u2019s lookback window. What is it worth?',['Nothing','Usually not recoverable, but a signal to fix the rule that caused it','Double, with interest','It must go to the OIG'],1,'Report recoverable and fix-only findings separately.'],
+ ['What does risk adjustment data validation (RADV) check?',['Hospital prices','Diagnoses that support Medicare Advantage risk scores','Drug labels','Provider addresses'],1,'RADV tests whether records support the diagnoses MA plans were paid for.'],
+ ['Itemized bill review mostly targets:',['Office visits','High-dollar inpatient stays where charges affect payment','Pharmacy claims','Dental claims'],1,'It checks line-item charges on expensive stays.']],
+underpay:[
+ ['What does a provider contract management system compute?',['Premiums','Expected payment per claim from contract terms','Member deductibles','Drug prices'],1,'It models expected reimbursement and flags variances.'],
+ ['What is a carve-out?',['A discount for the patient','A service paid separately from the base rate, such as implants','A denial reason','A type of bill'],1,'Carve-outs are paid separately from case rates or DRGs.'],
+ ['In the second half of 2025, how often did arbitration awards exceed the plan\u2019s median in-network rate?',['13%','50%','87%','100%'],2,'HFMA reported awards above that benchmark in 87% of determinations.'],
+ ['Why should a payer-side payment analytics tool report underpayments too?',['To hide them','Fixing them first means fewer disputes, less prompt-pay interest and more credible findings','Underpayments are illegal to report','Providers require it'],1,'Balanced findings build trust with providers and with the plan\u2019s own analysts.']],
+twoseats:[
+ ['What is the provider counter to pre-pay claim edits?',['Coverage discovery','Claim scrubbers with payer-specific rules','The chargemaster','Arbitration'],1,'Scrubbers apply payer rules before submission.'],
+ ['What is the structural exit from the "battle of the bots"?',['More appeals','Shared, machine-readable payer rules','Paper claims','Lower prices'],1,'Structured rules that both sides can query reduce disputes.'],
+ ['A company wants to sell to both payers and providers in the same disputes. What should it do first?',['Nothing special','Separate teams, data and contracts, with each client\u2019s consent, or choose one side','Share data between the sides','Use one login'],1,'Serving both sides of a dispute without firewalls damages trust and may breach contracts.'],
+ ['What is the durable asset in this market?',['A UI theme','Accurate, current, structured rules content','A login page','More engineers'],1,'Workflows can be copied; good rule content takes years to build.']]
+});
+
+const COURSES=[
+ {id:'found',t:'US healthcare foundations',d:'Who pays, how plans work, the laws, the codes, and how a claim travels from visit to payment.',l:[['start','Follow the money'],['players',"Who's who"],['benefits','How a health plan works'],['law','The laws behind the workflows'],['codes','The language of a claim'],['journey',"A claim's journey and the remittance"]]},
+ {id:'rules',t:'Coverage, coding and pricing',d:'How plans decide whether to pay, how a service may be billed, and how much it is worth.',l:[['coverage','Coverage'],['rules','Payment rules and NCCI'],['pricing','How Medicare prices claims'],['codingdeep','Coding rules that decide payment'],['institutional','Hospital claims'],['auth','Prior authorization'],['drugs','Drugs and units']]},
+ {id:'pi',t:'Payment integrity operations',d:'How plans pay correctly: pre-pay edits, post-pay audits and recovery, fraud and investigations.',l:[['integrity','Payment integrity overview'],['editing','Inside a pre-pay editing engine'],['postpay','Post-pay review and recovery'],['fwa','Fraud, waste and abuse']]},
+ {id:'rcm',t:'The provider revenue cycle',d:'How hospitals and practices get paid, where denials come from, and the companies that help them.',l:[['rcm','The revenue cycle end to end'],['frontend','Patient access'],['midcycle','Documentation, CDI and coding'],['backend','Claims, denials and appeals'],['underpay','Contracts and underpayments'],['twoseats','Same rule, two seats']]}];
+const LES={};COURSES.forEach(c=>c.l.forEach(([id,t],i)=>LES[id]={id,t,c,i}));
+const ALL=Object.keys(LES),PASS=.65,XPASS=.8;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=i=>document.getElementById(i);
+const perm=(n,key)=>{let h=2166136261;for(const ch of key)h=Math.imul(h^ch.charCodeAt(0),16777619)>>>0;const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){h=Math.imul(h^(h>>>13),1597334677)>>>0;const j=h%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const fmtD=t=>new Date(t).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'});
+
+/* ---------- state ---------- */
+const KEY='pfg';
+function load(){let o={};try{o=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){o={}}
+ if(o.v!==2){const n={v:2,q:{},done:{},ex:{},lens:o._lens||'all',last:''};for(const k in o)if(k!=='_lens'&&o[k]&&typeof o[k]==='object')n.q[k]=o[k];o=n}
+ o.q=o.q||{};o.done=o.done||{};o.ex=o.ex||{};return o}
+let S=load(),ready=false,tm=0,SB=null,UID=null,EMAIL='';
+function score(id){const a=S.q[id]||{},q=Q[id]||[];let r=0,n=0;q.forEach((x,i)=>{if(a[i]!=null){n++;if(a[i]===x[2])r++}});return{r,n,t:q.length}}
+function passed(id){const s=score(id);return s.t>0&&s.n===s.t&&s.r/s.t>=PASS}
+ALL.forEach(id=>{if(passed(id)&&!S.done[id])S.done[id]=Date.now()});
+function sync(t){const e=$('sync');if(e)e.textContent=t}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+ if(SB&&UID&&ready){clearTimeout(tm);tm=setTimeout(push,700)}}
+function merge(R,L){const o={v:2,q:Object.assign({},L.q,R.q||{}),done:Object.assign({},R.done||{}),ex:Object.assign({},R.ex||{}),lens:L.lens||R.lens||'all',last:L.last||R.last||''};
+ for(const k in L.done)o.done[k]=o.done[k]?Math.min(o.done[k],L.done[k]):L.done[k];
+ for(const k in L.ex){const a=o.ex[k],b=L.ex[k];o.ex[k]=!a?b:{best:Math.max(a.best||0,b.best||0),last:b.at>(a.at||0)?b.last:a.last,at:Math.max(a.at||0,b.at||0),passed:!!(a.passed||b.passed),passedAt:a.passedAt||b.passedAt}}
+ return o}
+
+
+/* ---------- diagrams ---------- */
+function draw(key){
+ const d=DG[key],N={};let o=`<defs><marker id="ar-${key}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>`;
+ (d.l||[]).forEach(([y,h,t],i)=>{o+=`<rect class="${i%2?'ln2':'ln'}" x="0" y="${y}" width="${d.w}" height="${h}"/><text class="lt" x="8" y="${y+17}">${esc(t)}</text>`});
+ d.n.forEach(([id,x,y,w,h])=>N[id]={x,y,w,h,cx:x+w/2,cy:y+h/2});
+ const clip=(r,px,py)=>{const dx=px-r.cx,dy=py-r.cy;if(!dx&&!dy)return[r.cx,r.cy];const s=Math.min(dx?(r.w/2+3)/Math.abs(dx):1e9,dy?(r.h/2+3)/Math.abs(dy):1e9);return[r.cx+dx*s,r.cy+dy*s]};
+ let lab='';
+ d.e.forEach(([a,b,l,f])=>{const A=N[a],B=N[b];const p1=f?f:clip(A,B.cx,B.cy);const p2=clip(B,f?f[0]:A.cx,f?f[1]:A.cy);const two=l&&l.includes('⇄');
+  o+=`<line x1="${p1[0].toFixed(1)}" y1="${p1[1].toFixed(1)}" x2="${p2[0].toFixed(1)}" y2="${p2[1].toFixed(1)}" marker-end="url(#ar-${key})"${two?` marker-start="url(#ar-${key})"`:''}/>`;
+  if(l){const mx=(p1[0]+p2[0])/2,my=(p1[1]+p2[1])/2,w=l.length*6.6+12;lab+=`<rect class="lb" x="${(mx-w/2).toFixed(1)}" y="${(my-10).toFixed(1)}" width="${w.toFixed(1)}" height="20" rx="3"/><text class="lx" x="${mx.toFixed(1)}" y="${(my+4).toFixed(1)}" text-anchor="middle">${esc(l)}</text>`}});
+ d.n.forEach(([id,x,y,w,h,t,s,k])=>{const r=N[id];if(k!=='t')o+=`<rect class="${k||'n'}" x="${x}" y="${y}" width="${w}" height="${h}" rx="5"/>`;
+  const T=t?t.split('|'):[],U=s?s.split('|'):[],tot=T.length*17+U.length*16;let yy=r.cy-tot/2+13;
+  T.forEach(z=>{o+=`<text class="tt" x="${r.cx}" y="${yy.toFixed(1)}" text-anchor="middle">${esc(z)}</text>`;yy+=17});
+  U.forEach(z=>{o+=`<text class="ts" x="${r.cx}" y="${yy.toFixed(1)}" text-anchor="middle">${esc(z)}</text>`;yy+=16})});
+ return o+lab}
+document.querySelectorAll('svg[data-d]').forEach(s=>{const d=DG[s.dataset.d];if(!d)return;s.setAttribute('viewBox',`0 0 ${d.w} ${d.h}`);s.style.minWidth=Math.round(d.w*.68)+'px';s.innerHTML=draw(s.dataset.d)});
+
+const bars=(el,rows,max)=>{if(el)el.innerHTML=rows.map(([n,v,sub,lbl])=>`<div class="bar"><div>${n}${sub?`<br><small style="color:var(--mute)">${sub}</small>`:''}</div><div class="t"><b style="width:${(v/max*100).toFixed(1)}%"></b><span>${lbl}</span></div></div>`).join('')};
+bars($('ipbars'),[['Medicaid',37.39,'6.12% of payments','$37.39B'],['Medicare fee-for-service',28.83,'6.55% of payments','$28.83B'],['Medicare Advantage',23.67,'6.09% of payments','$23.67B'],['Medicare Part D',4.23,'4.00% of payments','$4.23B']],37.39);
+bars($('cs-bars'),[['Allowed amount',20000,'claim C below','$20,000'],['Member: deductible',300,'what was left of it','$300'],['Member: coinsurance',2500,'stopped by the out-of-pocket cap','$2,500'],['Plan pays',17200,'allowed minus member share','$17,200']],20000);
+bars($('nhe-bars'),[['2024',5.3,'18.1% of GDP','$5.3T'],['2025',5.7,'18.5% of GDP','$5.7T']],5.7);
+
+/* ---------- reading time ---------- */
+const MIN={};document.querySelectorAll('main article').forEach(a=>{MIN[a.id]=Math.max(3,Math.round(a.textContent.split(/\s+/).length/210))});
+
+/* ---------- quizzes ---------- */
+function quiz(el){const id=el.dataset.q,a=S.q[id]||{},sc=score(id),done=S.done[id],need=Math.ceil(sc.t*PASS);
+ let msg;if(done)msg=`<span class="okt">Lesson complete</span> · ${sc.n===sc.t?`you scored ${sc.r} of ${sc.t}`:'answers reset'}`;
+ else if(sc.n===sc.t)msg=`You scored ${sc.r} of ${sc.t}. You need ${need} to complete this lesson.`;
+ else msg=`Answer all ${sc.t}; ${need} or more correct completes the lesson.`;
+ el.innerHTML=`<h3>Check yourself</h3><p class="sc">${msg} ${sc.n?`<button class="again" data-r="${id}">Try again</button>`:''}</p>`+
+ Q[id].map(([q,opts,c,ex],i)=>{const ch=a[i];return`<div class="q"><p class="qt">${i+1}. ${esc(q)}</p>`+perm(opts.length,id+i).map(j=>{const t=opts[j];return`<button class="o${ch!=null?(j===c?' right':(j===ch?' wrong':'')):''}" data-q="${id}" data-i="${i}" data-j="${j}"${ch!=null?' disabled':''}>${esc(t)}</button>`}).join('')+(ch!=null?`<div class="ex" role="status"><b>${ch===c?'Right.':'Not quite.'}</b>${esc(ex)}</div>`:'')+`</div>`}).join('')}
+
+/* ---------- progress helpers ---------- */
+const cDone=c=>c.l.filter(([id])=>S.done[id]).length;
+const cPct=c=>Math.round(cDone(c)/c.l.length*100);
+const cComplete=c=>cDone(c)===c.l.length&&S.ex[c.id]&&S.ex[c.id].passed;
+function nextLesson(){const lc=S.last&&LES[S.last]?LES[S.last].c:null;const order=lc?[lc,...COURSES.filter(c=>c!==lc)]:COURSES;
+ for(const c of order)for(const[id]of c.l)if(!S.done[id])return id;return null}
+const bar=p=>`<div class="pb" role="progressbar" aria-valuenow="${p}" aria-valuemin="0" aria-valuemax="100"><b style="width:${p}%"></b></div>`;
+
+/* ---------- views ---------- */
+function home(){const tot=ALL.length,dn=ALL.filter(id=>S.done[id]).length,pct=Math.round(dn/tot*100),cc=COURSES.filter(cComplete).length,nx=nextLesson();
+ $('hm-pct').textContent=pct+'%';$('hm-sub').textContent=`${dn} of ${tot} lessons complete · ${cc} of ${COURSES.length} courses complete`;
+ $('hm-bar').innerHTML=bar(pct);
+ $('hm-go').innerHTML=nx?`<a class="cta" href="#${nx}">${dn?'Continue':'Start'}: ${esc(LES[nx].t)} →</a><span class="mute">${esc(LES[nx].c.t)} · ${MIN[nx]} min</span>`:`<span class="okt">Every lesson is complete.</span> <a href="#x-${COURSES.find(c=>!cComplete(c))?.id||'found'}">Take or retake an exam</a>`;
+ $('hm-cards').innerHTML=COURSES.map(c=>{const p=cPct(c),e=S.ex[c.id],mins=c.l.reduce((s,[id])=>s+MIN[id],0);
+  return`<a class="card" href="#c-${c.id}"><h3>${esc(c.t)}</h3><p>${esc(c.d)}</p>${bar(p)}<div class="meta"><span>${cDone(c)} of ${c.l.length} lessons · about ${Math.round(mins/5)*5} min</span><span class="${cComplete(c)?'okt':''}">${cComplete(c)?'Course complete':e?`Exam best ${e.best}%`:'Exam not taken'}</span></div></a>`}).join('')}
+function course(cid){const c=COURSES.find(x=>x.id===cid);if(!c)return false;const p=cPct(c),e=S.ex[c.id];
+ $('course').innerHTML=`<p class="crumb"><a href="#home">Dashboard</a> / Course</p><h2>${esc(c.t)}</h2><p class="dek">${esc(c.d)}</p>
+ <div class="cprog">${bar(p)}<span>${cDone(c)} of ${c.l.length} lessons complete${cComplete(c)?` · <span class="okt">course complete</span>`:''}</span></div>
+ <ol class="syl">${c.l.map(([id,t],i)=>{const sc=score(id),st=S.done[id]?'done':sc.n?'started':'';return`<li class="${st}"><a href="#${id}"><span class="dot" aria-hidden="true"></span><span class="lt2"><b>${i+1}. ${esc(t)}</b><small>${MIN[id]} min read · ${Q[id].length} questions</small></span><span class="st">${S.done[id]?`Done ${fmtD(S.done[id])}`:sc.n?`${sc.r}/${sc.t} so far`:'Not started'}</span></a></li>`}).join('')}
+ <li class="${e&&e.passed?'done':''} exrow"><a href="#x-${c.id}"><span class="dot" aria-hidden="true"></span><span class="lt2"><b>Course exam</b><small>10 questions from across the course · pass mark 80%</small></span><span class="st">${e?`Best ${e.best}%${e.passed?' · passed':''}`:'Not taken'}</span></a></li></ol>`;return true}
+let EX=null;
+function exam(cid){const c=COURSES.find(x=>x.id===cid);if(!c)return false;
+ if(!EX||EX.cid!==cid){const pool=[];c.l.forEach(([id])=>Q[id].forEach((_,i)=>pool.push([id,i])));for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}EX={cid,qs:pool.slice(0,10),ans:{},sub:false}}
+ const n=EX.qs.length,an=Object.keys(EX.ans).length;let r=0;EX.qs.forEach(([id,i],k)=>{if(EX.ans[k]===Q[id][i][2])r++});const pct=Math.round(r/n*100);
+ $('exam').innerHTML=`<p class="crumb"><a href="#home">Dashboard</a> / <a href="#c-${c.id}">${esc(c.t)}</a> / Exam</p><h2>${esc(c.t)}: course exam</h2>
+ <p class="dek">${n} questions drawn at random from the course's lessons. Answer them all, then submit. You need 80% to pass.</p>
+ ${EX.sub?`<div class="result ${pct>=XPASS*100?'pass':''}"><b>${pct}%</b><span>${r} of ${n} correct · ${pct>=XPASS*100?'Passed.':'Not passed yet. Review the lessons marked below and retake.'}</span><button class="again" id="ex-re">Retake with new questions</button></div>`:''}
+ <div class="quiz exq">`+EX.qs.map(([id,i],k)=>{const[q,opts,c2,ex]=Q[id][i],ch=EX.ans[k];return`<div class="q"><p class="qt">${k+1}. ${esc(q)} <small class="mute">from <a href="#${id}">${esc(LES[id].t)}</a></small></p>`+perm(opts.length,id+i+'x').map(j=>{const t=opts[j];return`<button class="o${EX.sub?(j===c2?' right':(j===ch?' wrong':'')):(j===ch?' sel':'')}" data-x="${k}" data-j="${j}" aria-pressed="${j===ch}"${EX.sub?' disabled':''}>${esc(t)}</button>`}).join('')+(EX.sub?`<div class="ex"><b>${ch===c2?'Right.':'Not quite.'}</b>${esc(ex)}</div>`:'')+`</div>`}).join('')+
+ `</div>${EX.sub?'':`<button class="cta" id="ex-sub" ${an<n?'disabled':''}>Submit exam (${an} of ${n} answered)</button>`}`;return true}
+function lessonChrome(id){const L=LES[id],a=$(id),k=a.querySelector('.kick');if(k)k.textContent=`${L.c.t} · Lesson ${L.i+1} of ${L.c.l.length} · ${MIN[id]} min read`;
+ let f=a.querySelector('.lnav');if(!f){f=document.createElement('nav');f.className='lnav';f.setAttribute('aria-label','Lesson navigation');a.appendChild(f)}
+ const p=L.c.l[L.i-1],n=L.c.l[L.i+1];
+ f.innerHTML=`${p?`<a href="#${p[0]}">← ${esc(p[1])}</a>`:`<a href="#c-${L.c.id}">← Course overview</a>`}${n?`<a class="cta" href="#${n[0]}">Next: ${esc(n[1])} →</a>`:`<a class="cta" href="#x-${L.c.id}">Take the course exam →</a>`}`}
+
+function nav(view,cid){let h=`<li><a href="#home"${view==='home'?' aria-current="page"':''}><span>Dashboard</span></a></li>`;
+ COURSES.forEach(c=>{const open=c.id===cid;h+=`<li class="cr"><a href="#c-${c.id}"${view==='course'&&open?' aria-current="page"':''}><span>${esc(c.t)}</span><small class="${cComplete(c)?'done':''}">${cPct(c)}%</small></a></li>`;
+  if(open){c.l.forEach(([id,t])=>{h+=`<li class="sub"><a href="#${id}"${view===id?' aria-current="page"':''}><span>${esc(t)}</span><small class="${S.done[id]?'done':''}">${S.done[id]?'done':''}</small></a></li>`});
+   h+=`<li class="sub"><a href="#x-${c.id}"${view==='exam'?' aria-current="page"':''}><span>Course exam</span><small class="${S.ex[c.id]&&S.ex[c.id].passed?'done':''}">${S.ex[c.id]?S.ex[c.id].best+'%':''}</small></a></li>`}});
+ $('nav').innerHTML=h}
+
+function route(){let h=location.hash.slice(1)||'home',view='home',cid=null;
+ document.querySelectorAll('main>article,main>section').forEach(x=>x.hidden=true);
+ if(h.startsWith('c-')&&course(h.slice(2))){view='course';cid=h.slice(2);$('course').hidden=false}
+ else if(h.startsWith('x-')&&exam(h.slice(2))){view='exam';cid=h.slice(2);$('exam').hidden=false}
+ else if(LES[h]){view=h;cid=LES[h].c.id;lessonChrome(h);$(h).hidden=false;$(h).querySelectorAll('.quiz').forEach(quiz);if(S.last!==h){S.last=h;save()}}
+ else{home();$('home').hidden=false}
+ nav(view,cid);const t=view==='home'?'':view==='course'||view==='exam'?COURSES.find(c=>c.id===cid).t:LES[view].t;document.title=(t?t+' · ':'')+'Healthcare domain academy'}
+let lastHash=null;
+function go(){if(location.hash!==lastHash){lastHash=location.hash;route();window.scrollTo(0,0)}else route()}
+addEventListener('hashchange',go);go();
+
+document.addEventListener('click',e=>{const b=e.target.closest('button.o[data-q]');
+ if(b){const{q,i,j}=b.dataset;S.q[q]=S.q[q]||{};S.q[q][i]=+j;if(passed(q)&&!S.done[q])S.done[q]=Date.now();save();quiz(b.closest('.quiz'));nav(q,LES[q].c.id);return}
+ const r=e.target.closest('button.again[data-r]');if(r){delete S.q[r.dataset.r];save();quiz(r.closest('.quiz'));return}
+ const x=e.target.closest('button.o[data-x]');if(x&&EX&&!EX.sub){EX.ans[+x.dataset.x]=+x.dataset.j;exam(EX.cid);return}
+ if(e.target.closest('#ex-sub')&&EX){EX.sub=true;let r2=0;EX.qs.forEach(([id,i],k)=>{if(EX.ans[k]===Q[id][i][2])r2++});const pct=Math.round(r2/EX.qs.length*100),o=S.ex[EX.cid]||{},now=Date.now(),ok=pct>=XPASS*100;
+  S.ex[EX.cid]={best:Math.max(o.best||0,pct),last:pct,at:now,passed:!!(o.passed||ok),passedAt:o.passedAt||(ok?now:undefined)};save();exam(EX.cid);nav('exam',EX.cid);window.scrollTo(0,0);return}
+ if(e.target.closest('#ex-re')&&EX){const c=EX.cid;EX=null;exam(c);window.scrollTo(0,0)}});
+
+function lens(v){document.querySelectorAll('.lens button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===v));document.querySelectorAll('.proj').forEach(p=>p.hidden=!(v==='all'||p.dataset.p===v));if(S.lens!==v){S.lens=v;save()}}
+document.querySelectorAll('.lens button').forEach(b=>b.addEventListener('click',()=>lens(b.dataset.l)));
+
+/* ---------- account sync (Supabase) ---------- */
+
+function push(){if(!SB||!UID||!ready)return;SB.from('progress').upsert({user_id:UID,data:JSON.parse(JSON.stringify(S)),updated_at:new Date().toISOString()}).then(({error})=>sync(error?'Could not save to your account just now; saved in this browser':'Progress saved to your account'))}
+function renderAuth(){const el=$('auth');if(!el)return;if(!SB){el.hidden=true;return}el.hidden=false;
+ if(UID){el.innerHTML=`<span class="who">Signed in as <b></b></span><button type="button" class="ghost" id="au-out">Sign out</button>`;el.querySelector('.who b').textContent=EMAIL}
+ else el.innerHTML=`<button type="button" class="ghost" id="au-open" aria-expanded="false" aria-controls="au-form">Sign in to sync progress</button>
+ <form id="au-form" hidden><label for="au-email">Email</label><input id="au-email" type="email" autocomplete="email" required placeholder="you@example.com"><button class="cta" type="submit">Email me a sign-in link</button><p id="au-msg" role="status"></p><p class="fine">We store only your email address and your lesson progress.</p></form>`}
+async function onSession(s){const uid=s&&s.user?s.user.id:null;if(uid===UID&&(ready||!uid))return;UID=uid;EMAIL=s&&s.user?s.user.email||'':'';ready=false;renderAuth();
+ if(!uid){sync('Progress saved in this browser');return}
+ sync('Syncing your progress…');
+ const t=setTimeout(()=>{if(!ready)sync('Still connecting; progress is saved in this browser meanwhile')},10000);
+ const {data,error}=await SB.from('progress').select('data').eq('user_id',uid).maybeSingle();clearTimeout(t);
+ if(error){sync('Could not reach your account; progress saved in this browser');return}
+ if(data&&data.data)S=merge(data.data,S);ready=true;push();route()}
+async function cloud(){const cfg=window.ACADEMY_CONFIG||{};
+ if(!cfg.supabaseUrl||!cfg.supabaseAnonKey||!window.supabase){renderAuth();sync('Progress saved in this browser');return}
+ try{SB=window.supabase.createClient(cfg.supabaseUrl,cfg.supabaseAnonKey,{auth:{flowType:'pkce',persistSession:true,detectSessionInUrl:true}})}catch(e){SB=null;renderAuth();return}
+ renderAuth();
+ SB.auth.onAuthStateChange((ev,session)=>{setTimeout(()=>onSession(session),0)});
+ const {data}=await SB.auth.getSession();await onSession(data.session);
+ if(/[?&]code=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash)}
+document.addEventListener('click',e=>{
+ if(e.target.closest('#au-open')){const f=$('au-form'),b=$('au-open');f.hidden=!f.hidden;b.setAttribute('aria-expanded',String(!f.hidden));if(!f.hidden)$('au-email').focus()}
+ if(e.target.closest('#au-out')&&SB){SB.auth.signOut().finally(()=>{UID=null;EMAIL='';ready=false;renderAuth();sync('Signed out; progress saved in this browser')})}});
+document.addEventListener('submit',async e=>{if(e.target.id!=='au-form')return;e.preventDefault();const em=$('au-email').value.trim(),m=$('au-msg');if(!em||!SB)return;m.textContent='Sending…';
+ const {error}=await SB.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.origin+location.pathname}});
+ m.textContent=error?('Could not send the link: '+error.message):'Check your inbox for a sign-in link. Open it in this browser.'});
+
+cloud();
+
+}
+</script>
+</body>
+</html>
