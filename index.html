@@ -181,13 +181,17 @@ dl.terms dt{font-weight:600}dl.terms dd{margin:0;color:var(--mute)}
 .auth .who{color:var(--mute)}.auth .who b{color:var(--ink);font-weight:600;overflow-wrap:anywhere}
 .ghost{border:1px solid var(--rule);background:var(--bg);padding:9px 14px;min-height:44px;border-radius:22px;font-size:14px}
 .ghost:hover{border-color:var(--ink)}
-#au-form{display:grid;gap:8px;background:var(--panel);padding:14px;border-radius:4px;width:min(360px,100%)}
+#au-form{display:grid;gap:8px;background:var(--panel);padding:14px;border-radius:4px;width:360px;max-width:calc(100vw - 32px)}
 #au-form[hidden]{display:none}
+#au-open[hidden]{display:none}
+#au-form .au-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
 #au-form label{font-weight:600}
+#au-close{border:0;background:transparent;color:var(--mute);width:44px;height:44px;margin:-10px -10px -10px 0;padding:0;border-radius:4px;font-size:24px;line-height:1}
+#au-close:hover{color:var(--ink)}
 #au-form input{font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--rule);border-radius:4px;background:var(--bg);color:var(--ink);min-height:44px}
 #au-form input:focus-visible{outline:3px solid var(--slate);outline-offset:1px}
 #au-form p{margin:0;font-size:14px}
-#au-form .fine{color:var(--mute);font-size:13px}
+#au-msg:empty{display:none}
 @media(max-width:700px){.auth{align-items:flex-start}}
 .foot{border-top:3px solid var(--ink);padding:20px max(4vw,16px) 40px;color:var(--mute);font-size:14px}
 .foot .in{max-width:1240px;margin:0 auto}
@@ -1710,10 +1714,17 @@ document.querySelectorAll('.lens button').forEach(b=>b.addEventListener('click',
 /* ---------- account sync (Supabase) ---------- */
 
 function push(){if(!SB||!UID||!ready)return;SB.from('progress').upsert({user_id:UID,data:JSON.parse(JSON.stringify(S)),updated_at:new Date().toISOString()}).then(({error})=>sync(error?'Could not save to your account just now; saved in this browser':'Progress saved to your account'))}
+function authRedirect(){return location.origin+location.pathname}
+function sbBase(cfg){return (cfg.supabaseUrl||'').replace(/\/rest\/v1\/?$/,'').replace(/\/+$/,'')}
+function showAuthForm(msg){const f=$('au-form'),b=$('au-open');if(!f||!b)return;f.hidden=false;b.hidden=true;b.setAttribute('aria-expanded','true');if(msg){const m=$('au-msg');if(m)m.textContent=msg}}
+function hideAuthForm(){const f=$('au-form'),b=$('au-open');if(!f||!b)return;f.hidden=true;b.hidden=false;b.setAttribute('aria-expanded','false');b.focus()}
 function renderAuth(){const el=$('auth');if(!el)return;if(!SB){el.hidden=true;return}el.hidden=false;
  if(UID){el.innerHTML=`<span class="who">Signed in as <b></b></span><button type="button" class="ghost" id="au-out">Sign out</button>`;el.querySelector('.who b').textContent=EMAIL}
  else el.innerHTML=`<button type="button" class="ghost" id="au-open" aria-expanded="false" aria-controls="au-form">Sign in to sync progress</button>
- <form id="au-form" hidden><label for="au-email">Email</label><input id="au-email" type="email" autocomplete="email" required placeholder="you@example.com"><button class="cta" type="submit">Email me a sign-in link</button><p id="au-msg" role="status"></p><p class="fine">We store only your email address and your lesson progress.</p></form>`}
+ <form id="au-form" hidden>
+  <div class="au-top"><label for="au-email">Email</label><button type="button" id="au-close" aria-label="Close sign-in">×</button></div>
+  <input id="au-email" type="email" autocomplete="email" required placeholder="you@example.com"><button class="cta" type="submit">Email me a sign-in link</button>
+  <p id="au-msg" role="status"></p></form>`}
 async function onSession(s){const uid=s&&s.user?s.user.id:null;if(uid===UID&&(ready||!uid))return;UID=uid;EMAIL=s&&s.user?s.user.email||'':'';ready=false;renderAuth();
  if(!uid){sync('Progress saved in this browser');return}
  sync('Syncing your progress…');
@@ -1723,16 +1734,18 @@ async function onSession(s){const uid=s&&s.user?s.user.id:null;if(uid===UID&&(re
  if(data&&data.data)S=merge(data.data,S);ready=true;push();route()}
 async function cloud(){const cfg=window.ACADEMY_CONFIG||{};
  if(!cfg.supabaseUrl||!cfg.supabaseAnonKey||!window.supabase){renderAuth();sync('Progress saved in this browser');return}
- try{SB=window.supabase.createClient(cfg.supabaseUrl,cfg.supabaseAnonKey,{auth:{flowType:'pkce',persistSession:true,detectSessionInUrl:true}})}catch(e){SB=null;renderAuth();return}
+ try{SB=window.supabase.createClient(sbBase(cfg),cfg.supabaseAnonKey,{auth:{flowType:'pkce',persistSession:true,detectSessionInUrl:true}})}catch(e){SB=null;renderAuth();return}
  renderAuth();
  SB.auth.onAuthStateChange((ev,session)=>{setTimeout(()=>onSession(session),0)});
  const {data}=await SB.auth.getSession();await onSession(data.session);
  if(/[?&]code=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash)}
 document.addEventListener('click',e=>{
- if(e.target.closest('#au-open')){const f=$('au-form'),b=$('au-open');f.hidden=!f.hidden;b.setAttribute('aria-expanded',String(!f.hidden));if(!f.hidden)$('au-email').focus()}
+ if(e.target.closest('#au-open')){showAuthForm();$('au-email').focus()}
+ if(e.target.closest('#au-close'))hideAuthForm();
  if(e.target.closest('#au-out')&&SB){SB.auth.signOut().finally(()=>{UID=null;EMAIL='';ready=false;renderAuth();sync('Signed out; progress saved in this browser')})}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('au-form')&&!$('au-form').hidden)hideAuthForm()});
 document.addEventListener('submit',async e=>{if(e.target.id!=='au-form')return;e.preventDefault();const em=$('au-email').value.trim(),m=$('au-msg');if(!em||!SB)return;m.textContent='Sending…';
- const {error}=await SB.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.origin+location.pathname}});
+ const {error}=await SB.auth.signInWithOtp({email:em,options:{emailRedirectTo:authRedirect()}});
  m.textContent=error?('Could not send the link: '+error.message):'Check your inbox for a sign-in link. Open it in this browser.'});
 
 cloud();

@@ -39,7 +39,7 @@ git push -u origin main
 2. Open **SQL Editor**, paste `supabase/schema.sql` and run it.
 3. Under **Authentication > URL Configuration**, set **Site URL** to your Vercel address (for example `https://healthcare-domain-academy.vercel.app`) and add the same address to **Redirect URLs**. Add `http://localhost:8000` too if you test locally.
 4. Email sign-in is on by default. Supabase's built-in email sender is rate-limited and meant for testing; for real visitors, add your own SMTP provider under **Authentication > Emails**.
-5. Under **Project settings > API**, copy the project URL and the publishable (anon) key into `config.js`. Both are safe to publish; the row-level security policies make sure each visitor can read and write only their own progress.
+5. Under **Project settings > API**, copy the project URL (`https://<project-ref>.supabase.co`, without `/rest/v1/`) and the publishable (anon) key into `config.js`. Both are safe to publish; the row-level security policies make sure each visitor can read and write only their own progress.
 6. Commit and push. Vercel redeploys automatically.
 
 Visitors then see "Sign in to sync progress", get a one-time sign-in link by email, and their browser progress is merged into their account.
