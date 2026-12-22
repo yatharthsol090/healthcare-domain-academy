@@ -2,57 +2,64 @@
 
 A free, self-paced reading course on the US healthcare payment system: payers, claims, codes, coverage, pricing, prior authorization, payment integrity and the provider revenue cycle. Four courses, 23 lessons, diagrams, a graded check after every lesson and an exam for each course.
 
-It is a static site: no build step, no server code. Progress is saved in each visitor's browser, and syncs across devices for visitors who sign in (optional, via Supabase).
+Live site: [https://healthcare-domain-academy.vercel.app](https://healthcare-domain-academy.vercel.app)
+
+It is a static site: no build step, no server code. Progress is saved in each visitor's browser. Visitors can also sign in with a one-time email link to sync progress across devices.
 
 ## What's in this folder
 
 | File | Purpose |
 |---|---|
 | `index.html` | The whole site: lessons, questions, diagrams and app code |
-| `config.js` | Your Supabase URL and public key (empty = browser-only progress) |
+| `config.js` | Supabase project URL and public key (empty = browser-only progress) |
 | `vendor/supabase-2.119.2.js` | Supabase's browser client, pinned (MIT licence in `vendor/SUPABASE-LICENSE`) |
 | `supabase/schema.sql` | Creates the `progress` table with row-level security |
 | `vercel.json` | Security headers and caching for Vercel |
+| `LICENSE` | MIT licence |
 
-## 1. Put it on GitHub
+## Sign-in and progress
 
-Create a new repository on your GitHub account, then either upload these files on github.com ("Add file" > "Upload files"), or from this folder:
+Sign-in is optional. Without it, lesson answers, completions and exam scores stay in that browser.
 
-```bash
-git init
-git add .
-git commit -m "Healthcare domain academy"
-git branch -M main
-git remote add origin https://github.com/<you>/healthcare-domain-academy.git
-git push -u origin main
-```
+With Supabase configured, the header shows **Sign in to sync progress**. The visitor enters an email address, gets a one-time sign-in link, and opens it in the same browser. Local progress is merged into the account. The site stores the email address and lesson progress only.
 
-## 2. Deploy on Vercel
+`config.js` already has this project's URL and publishable key. Both are safe to publish: the row-level security policies in `supabase/schema.sql` let each signed-in visitor read and write only their own row. Use the project URL (`https://<project-ref>.supabase.co`), not the `/rest/v1/` API path.
 
-1. In Vercel, choose **Add New > Project** and import the repository.
-2. Framework preset: **Other**. Leave the build command empty and the output directory as the repository root.
-3. Deploy. The site works now, with progress saved in each browser.
+If those values are empty, the site still works and keeps progress in the browser.
 
-## 3. Turn on sign-in (optional, for cross-device progress)
-
-1. Create a project at supabase.com.
-2. Open **SQL Editor**, paste `supabase/schema.sql` and run it.
-3. Under **Authentication > URL Configuration**, set **Site URL** to your Vercel address (for example `https://healthcare-domain-academy.vercel.app`) and add the same address to **Redirect URLs**. Add `http://localhost:8000` too if you test locally.
-4. Email sign-in is on by default. Supabase's built-in email sender is rate-limited and meant for testing; for real visitors, add your own SMTP provider under **Authentication > Emails**.
-5. Under **Project settings > API**, copy the project URL (`https://<project-ref>.supabase.co`, without `/rest/v1/`) and the publishable (anon) key into `config.js`. Both are safe to publish; the row-level security policies make sure each visitor can read and write only their own progress.
-6. Commit and push. Vercel redeploys automatically.
-
-Visitors then see "Sign in to sync progress", get a one-time sign-in link by email, and their browser progress is merged into their account.
-
-## Testing locally
+## Local development
 
 ```bash
 python3 -m http.server 8000
 # open http://localhost:8000
 ```
 
+For email sign-in while testing locally, add `http://localhost:8000` to **Redirect URLs** in the Supabase project (**Authentication > URL Configuration**). The production **Site URL** is `https://healthcare-domain-academy.vercel.app`.
+
+## Deploy
+
+The GitHub repository is [yatharthsol090/healthcare-domain-academy](https://github.com/yatharthsol090/healthcare-domain-academy). Vercel is connected to `main` and redeploys on push.
+
+1. In Vercel, the framework preset is **Other**. Leave the build command empty and the output directory as the repository root.
+2. Commit and push to `main`.
+
+## Supabase setup
+
+This is already done for the live site. If you recreate the project:
+
+1. Create a project at [supabase.com](https://supabase.com).
+2. Open **SQL Editor**, paste `supabase/schema.sql` and run it.
+3. Under **Authentication > URL Configuration**, set **Site URL** to the Vercel address and add that address to **Redirect URLs**. Add `http://localhost:8000` for local testing.
+4. Email sign-in is on by default. Supabase's built-in email sender is rate-limited and meant for testing; for real visitors, add your own SMTP provider under **Authentication > Emails**.
+5. Under **Project settings > API**, copy the project URL and the publishable (anon) key into `config.js`.
+6. Commit and push.
+
 ## Editing content
 
 Each lesson is an `<article id="...">` in `index.html`. Questions live in the `Q` object in the script at the bottom (each question: text, options, index of the correct option, explanation). Answer options are shuffled on screen, so the correct one can be at any index. Diagrams are defined in the `DG` object as boxes and labelled arrows.
 
 Figures and rules are current as of December 2026; each lesson links to its sources.
+
+## Licence
+
+MIT. See `LICENSE`.
